@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DATA PARIS — Les jeux sont faits, les chiffres parlent.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">DATA <span>PARIS</span></a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#marche">Le marché</a>
+        <a href="#joueurs">Les joueurs</a>
+        <a href="#gratter">Cartes à gratter</a>
+        <a href="#histoire">L'histoire</a>
+      </nav>
+      <a href="#aide" class="btn-aide">Besoin d'aide ?</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-left">
+      <h1>
+        LES JEUX SONT<br>
+        FAITS,<br>
+        <span class="text-red">les chiffres parlent.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Data visualisation de l'industrie des jeux d'argent :<br>
+        gain, jeu, influence, conséquence, tendances.
+      </p>
+      <a href="#marche" class="btn-yellow">Découvrir les données</a>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-frame">
+        <!-- SVG As de Pique -->
+        <svg class="hero-cards-svg" viewBox="0 0 260 310" aria-label="Cartes à jouer As de Pique">
+          <!-- Carte arrière -->
+          <g transform="translate(38, 12) rotate(8)">
+            <rect x="0" y="0" width="180" height="250" rx="14" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+          </g>
+          <!-- Carte avant -->
+          <g transform="translate(20, 22) rotate(-5)">
+            <rect x="0" y="0" width="180" height="250" rx="14" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+            <rect x="8" y="8" width="164" height="234" rx="9" fill="none" stroke="#d93829" stroke-width="1.5"/>
+            <!-- Coin haut gauche -->
+            <text x="20" y="34" font-family="Montserrat, sans-serif" font-weight="800" font-size="22" fill="#1e1e1e">A</text>
+            <path d="M28 42 C28 42 20 50 20 55 C20 58 23 60 26 58 L26 63 L30 63 L30 58 C33 60 36 58 36 55 C36 50 28 42 28 42 Z" fill="#1e1e1e"/>
+            <!-- Pique central -->
+            <path d="M90 88 C90 88 56 120 56 140 C56 153 68 160 82 152 L80 172 L100 172 L98 152 C112 160 124 153 124 140 C124 120 90 88 90 88 Z" fill="#d93829"/>
+            <!-- Coin bas droit inversé -->
+            <g transform="translate(180, 250) rotate(180)">
+              <text x="20" y="34" font-family="Montserrat, sans-serif" font-weight="800" font-size="22" fill="#1e1e1e">A</text>
+              <path d="M28 42 C28 42 20 50 20 55 C20 58 23 60 26 58 L26 63 L30 63 L30 58 C33 60 36 58 36 55 C36 50 28 42 28 42 Z" fill="#1e1e1e"/>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Encadré PBJ -->
+        <div class="pbj-badge">
+          <span class="pbj-label">Produit Brut des Jeux</span>
+          <strong class="pbj-value">14,1 Md€</strong>
+          <span class="pbj-source">(ANJ - 2025)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 01 : LE MARCHÉ FRANÇAIS -->
+  <section id="marche" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="step-badge">01</span>
+        <h2>LE MARCHÉ FRANÇAIS</h2>
+      </div>
+
+      <p class="section-intro">
+        <strong class="text-yellow">Ce graphique répond à une question simple :</strong> où va l'argent dépensé en jeux ? Il compare les grands types de jeux disponibles en France, des tickets et tirages de la loterie aux casinos, en passant par les paris sportifs, les courses hippiques, le poker en ligne et les clubs de jeux.
+      </p>
+
+      <div class="marche-grid">
+        <!-- SVG Treemap Cartes à jouer -->
+        <div class="marche-visual">
+          <svg id="treemap-svg" viewBox="0 0 540 340" role="img" aria-label="Répartition du marché des jeux d'argent en France en 2025"></svg>
+          <p class="chart-caption">Marché des jeux d'argent en France en 2025. <em>(Cliquez sur une carte)</em></p>
+        </div>
+
+        <!-- Panneau de détail interactif -->
+        <aside class="marche-detail">
+          <p class="detail-label">Secteur sélectionné :</p>
+          <div class="detail-card" id="sector-card">
+            <h3 id="sector-title">LOTERIE</h3>
+            <p class="sector-amount" id="sector-amount">4,40 Md€</p>
+          </div>
+          <p class="sector-desc" id="sector-desc">
+            C'est le premier segment du marché. Elle regroupe les tirages (comme l'Euromillions) et les tickets à gratter, vendus en points de vente et en ligne.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02 : QUI JOUE ? -->
+  <section id="joueurs" class="section section-cream">
+    <div class="container">
+      <!-- Étoile décorative -->
+      <svg class="star-deco star-top-right" viewBox="0 0 100 100" aria-hidden="true">
+        <polygon points="50,5 63,36 96,38 71,60 79,93 50,75 21,93 29,60 4,38 37,36" fill="#f7c325"/>
+      </svg>
+
+      <div class="section-header">
+        <span class="step-badge">02</span>
+        <h2>QUI JOUE ?</h2>
+      </div>
+
+      <div class="joueurs-grid">
+        <div class="joueurs-text">
+          <p class="lead-green">En France, on distingue 3 profils.</p>
+          <p>
+            Ce graphique s'intéresse aux joueurs plutôt qu'aux jeux. Il répartit les adultes selon leur rapport aux jeux d'argent : ceux qui n'y touchent jamais, ceux qui jouent de temps en temps et ceux qui jouent très régulièrement. Il montre que le jeu est une pratique répandue, mais que sa fréquence varie beaucoup d'une personne à l'autre.
+          </p>
+        </div>
+
+        <div class="joueurs-chart-box">
+          <svg id="chips-chart-svg" viewBox="0 0 460 340" role="img" aria-label="Part des adultes de 18 à 75 ans selon leur fréquence de jeu au cours des 12 derniers mois"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03 : LES DESSOUS DES TICKETS À GRATTER -->
+  <section id="gratter" class="section section-green">
+    <div class="container">
+      <div class="section-header light">
+        <span class="step-badge light">03</span>
+        <h2>LES DESSOUS DES TICKETS À GRATTER</h2>
+      </div>
+
+      <p class="section-intro light">
+        <strong class="text-red">Découvrez l'envers du décor ...</strong> Ces tickets vous invite à découvrir un monde des jeux de grattage en jouant avec eux.
+      </p>
+
+      <div class="cards-grid">
+        <!-- Carte n°01 -->
+        <article class="scratch-ticket">
+          <div class="ticket-top">
+            <span>Carte n°01</span>
+            <span class="suit red">♥</span>
+          </div>
+          <hr class="ticket-divider">
+          <p class="ticket-instruction">
+            Gratte pour découvrir la donnée qui complète la phrase.
+          </p>
+          <div class="scratch-zone" data-revealed="false">
+            <div class="scratch-secret">1 chance sur 3,5 de gagner un lot (souvent la mise).</div>
+            <svg class="scratch-cover" viewBox="0 0 220 75" preserveAspectRatio="none">
+              <defs>
+                <pattern id="stripes-1" width="14" height="14" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                  <rect width="7" height="14" fill="#f7c325"/>
+                  <rect x="7" width="7" height="14" fill="#e0a800"/>
+                </pattern>
+              </defs>
+              <rect width="220" height="75" fill="url(#stripes-1)"/>
+              <text x="110" y="43" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="15" fill="#ffffff" stroke="#b38200" stroke-width="0.6">GRATTEZ ICI</text>
+            </svg>
+          </div>
+          <p class="ticket-footer-text">
+            La majorité des tickets gagnants remboursent uniquement le prix d'achat du ticket, incitant le joueur à rejouer immédiatement.
+          </p>
+        </article>
+
+        <!-- Carte n°02 -->
+        <article class="scratch-ticket">
+          <div class="ticket-top">
+            <span>Carte n°02</span>
+            <span class="suit black">♠</span>
+          </div>
+          <hr class="ticket-divider">
+          <p class="ticket-instruction">
+            Grattez tous les symboles pour trouver le symbole commun qui complètera la phrase.
+          </p>
+          <div class="coins-grid" id="coins-grid">
+            <!-- Généré en SVG par JS -->
+          </div>
+          <p class="ticket-footer-text" id="coins-result">
+            Clique sur chaque jeton doré pour révéler les symboles cachés et découvrir le taux de redistribution réel des jeux de grattage.
+          </p>
+        </article>
+
+        <!-- Carte n°03 -->
+        <article class="scratch-ticket">
+          <div class="ticket-top">
+            <span>Carte n°03</span>
+            <span class="suit red">♦</span>
+          </div>
+          <hr class="ticket-divider">
+          <p class="ticket-instruction">
+            Gratte pour découvrir des données sur les cartes à gratter.
+          </p>
+          <div class="scratch-zone small" data-revealed="false">
+            <div class="scratch-secret"><strong>66 %</strong> des mises sont redistribuées aux joueurs.</div>
+            <svg class="scratch-cover" viewBox="0 0 220 62" preserveAspectRatio="none">
+              <rect width="220" height="62" fill="url(#stripes-1)"/>
+              <text x="110" y="36" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="14" fill="#ffffff">GRATTEZ ICI</text>
+            </svg>
+          </div>
+          <div class="scratch-zone small" data-revealed="false">
+            <div class="scratch-secret">Moins de <strong>1 sur 1,5 million</strong> décroche le gros lot.</div>
+            <svg class="scratch-cover" viewBox="0 0 220 62" preserveAspectRatio="none">
+              <rect width="220" height="62" fill="url(#stripes-1)"/>
+              <text x="110" y="36" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="14" fill="#ffffff">GRATTEZ ICI</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION LE SAVIEZ-VOUS ? -->
+  <section class="section section-red">
+    <div class="container">
+      <div class="section-header light">
+        <span class="spade-icon" aria-hidden="true">♠</span>
+        <h2>LE SAVIEZ-VOUS ?</h2>
+      </div>
+
+      <div class="roulette-grid">
+        <div class="roulette-col-left">
+          <p class="text-yellow-bold">Sur 100 € misés, que devient l'argent ?</p>
+          <p>
+            Sur 100 € misés, environ 85 € sont rendus aux joueurs sous forme de gains. Le reste, soit environ 15 €, reste du côté des opérateurs : c'est ce qu'on appelle le PBJ (produit brut des jeux).
+          </p>
+          <p>
+            Environ 8 € partent en taxes vers l'État et d'autres organismes. En 2022, ces prélèvements ont rapporté 7 Md€, soit environ 8 € pour 100 € misés.
+          </p>
+        </div>
+
+        <div class="roulette-center">
+          <svg id="roulette-svg" viewBox="0 0 340 340" role="img" aria-label="Répartition de 100 euros misés : 85% gains joueurs, 8% État et taxes, 6% opérateurs, 1% marketing"></svg>
+        </div>
+
+        <div class="roulette-col-right">
+          <p>
+            6 €. C'est ce qui reste de l'argent gardé par l'opérateur (15 €) une fois les taxes et le marketing déduits. Cette somme paie les salaires, les machines et les coûts de fonctionnement, puis ce qui reste est le bénéfice. Ce n'est donc pas un bénéfice net.
+          </p>
+          <p>
+            Les opérateurs dépensent environ 1 € sur 100 € misés pour se faire connaître et attirer des joueurs (publicité, bonus, sponsoring).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04 : DEPUIS QUAND ? -->
+  <section id="histoire" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="step-badge">04</span>
+        <h2>DEPUIS QUAND ?</h2>
+      </div>
+
+      <p class="section-intro">
+        <strong class="text-green">Tirez le levier de la machine à sous pour parcourir l'histoire des jeux d'argent en France et ses enjeux de prévention.</strong> À chaque tirage les trois rouleaux s'alignent pour former une phrase. Certaines racontent comment le jeu s'est ouvert et organisé, d'autres rappellent les risques qu'il comporte et les aides qui existent. Tirez autant de fois que vous voulez pour découvrir toutes les phrases.
+      </p>
+
+      <!-- Machine à sous SVG native -->
+      <div class="slot-wrapper">
+        <svg id="slot-machine-svg" viewBox="0 0 680 280" role="button" tabindex="0" aria-label="Machine à sous chronologique. Cliquez sur le levier pour changer de date.">
+          <!-- Corps de la machine -->
+          <rect x="60" y="20" width="520" height="230" rx="28" fill="#f7c325"/>
+          <!-- Bouton latéral gauche -->
+          <path d="M60 95 L44 95 C38 95 36 102 36 110 L36 160 C36 168 38 175 44 175 L60 175 Z" fill="#d93829"/>
+          <!-- Socle du levier droit -->
+          <path d="M580 95 L598 95 C604 95 606 102 606 110 L606 160 C606 168 604 175 598 175 L580 175 Z" fill="#d93829"/>
+
+          <!-- Titre machine -->
+          <text x="320" y="45" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="11" fill="#1e1e1e" letter-spacing="0.5">LA CHRONOLOGIE DU JEU</text>
+
+          <!-- Écran blanc des 3 rouleaux -->
+          <rect x="86" y="56" width="468" height="164" rx="16" fill="#f6f3e8" stroke="#d93829" stroke-width="3.5"/>
+          <!-- Séparateurs de rouleaux -->
+          <line x1="242" y1="56" x2="242" y2="220" stroke="#d93829" stroke-width="3.5"/>
+          <line x1="398" y1="56" x2="398" y2="220" stroke="#d93829" stroke-width="3.5"/>
+
+          <!-- Contenu des 3 rouleaux -->
+          <g id="reel-1">
+            <text x="164" y="148" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="30" fill="#439666">1988,</text>
+          </g>
+          <g id="reel-2">
+            <text x="320" y="135" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="18" fill="#1e1e1e">les machines</text>
+            <text x="320" y="160" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="18" fill="#1e1e1e">à sous</text>
+          </g>
+          <g id="reel-3">
+            <text x="476" y="128" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="18" fill="#1e1e1e">sont de</text>
+            <text x="476" y="151" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="18" fill="#1e1e1e">retour en</text>
+            <text x="476" y="174" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="18" fill="#1e1e1e">France.</text>
+          </g>
+
+          <!-- Bouton indicateur bas -->
+          <rect x="306" y="229" width="28" height="12" rx="6" fill="#ffffff"/>
+          <circle cx="315" cy="235" cy="235" r="3" fill="#439666"/>
+          <circle cx="325" cy="235" r="3" fill="#f7c325"/>
+
+          <!-- Levier animable -->
+          <g id="slot-lever" class="slot-lever">
+            <path d="M606 142 L624 142 L624 72" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="624" cy="64" r="13" fill="#439666"/>
+            <circle cx="620" cy="60" r="3.5" fill="#76c496"/>
+          </g>
+        </svg>
+        <p class="slot-hint">Cliquez sur le levier vert pour lancer un tirage (<span id="slot-counter">1/5</span>)</p>
+      </div>
+
+      <!-- Encadré Le Bon Réflexe -->
+      <div id="aide" class="reflexe-box">
+        <div class="reflexe-content">
+          <div class="reflexe-title">LE BON RÉFLEXE</div>
+          <p>
+            Avant de jouer, fixez-vous un budget que vous pouvez vous permettre de perdre, et tenez-vous-y. Faites des pauses, et utilisez les limites ou l'auto-exclusion si le jeu prend trop de place.
+          </p>
+        </div>
+        <p class="reflexe-help">
+          Besoin d'aide ? <a href="https://www.joueurs-info-service.fr" target="_blank" rel="noopener">Joueurs Info Service</a> vous écoute gratuitement.
+        </p>
+      </div>
+
+      <!-- Étoile décorative bas gauche -->
+      <svg class="star-deco star-bottom-left" viewBox="0 0 100 100" aria-hidden="true">
+        <polygon points="50,5 63,36 96,38 71,60 79,93 50,75 21,93 29,60 4,38 37,36" fill="#f7c325"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="logo dark">DATA <span>PARIS</span></span>
+      </div>
+      <div class="footer-sources">
+        <p>
+          <strong>Sources indicatives :</strong> ANJ, OFDT, FDJ, PMU, Organisation mondiale de la Santé, Wikipédia, eNET
+        </p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 - DATA Paris. Tous droits réservés.</span>
+      <span>Mentions légales</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
