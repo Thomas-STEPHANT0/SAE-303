@@ -109,7 +109,7 @@ function renderTreemapCards() {
   ];
 
   function createCornerIndex(parent, x, y, rank, suit, color, size, rotateDeg) {
-    const gCorner = svgEl('g', { transform: `translate(${x}, ${y}) rotate(${rotateDeg})` }, parent);
+    const gCorner = svgEl('g', { transform: `translate(${x}, ${y}) rotate(${rotateDeg})`, 'aria-hidden': 'true' }, parent);
 
     const rankEl = svgEl('text', {
       x: 0, y: 0,
@@ -139,7 +139,7 @@ function renderTreemapCards() {
       class: 'treemap-card',
       tabindex: '0',
       role: 'button',
-      'aria-label': `${s.title} : ${s.amount}`
+      'aria-label': `${s.lines.join(' ')} ${s.amount}`
     }, svg);
 
     const radius = s.w > 200 ? 14 : 10;
@@ -188,6 +188,12 @@ function renderTreemapCards() {
     }, g);
     amountEl.textContent = s.amount;
 
+    const ringT = svgEl('rect', {
+      class: 'focus-ring', x: s.x - 5, y: s.y - 5,
+      width: s.w + 10, height: s.h + 10, rx: radius + 4
+    }, g);
+    bindFocusRing(g, ringT);
+
     const selectCard = () => {
       rects.forEach((el) => {
         el.setAttribute('stroke', 'none');
@@ -208,6 +214,16 @@ function renderTreemapCards() {
       }
     });
   });
+}
+
+/* Anneau de focus clavier : visible uniquement au clavier (:focus-visible) */
+function bindFocusRing(el, ring) {
+  el.addEventListener('focus', () => {
+    let kb = true;
+    try { kb = el.matches(':focus-visible'); } catch (e) {}
+    if (kb) ring.classList.add('visible');
+  });
+  el.addEventListener('blur', () => ring.classList.remove('visible'));
 }
 
 /* ==========================================================================
@@ -310,7 +326,7 @@ function renderChipsChart() {
       class: idx === 0 ? 'chip-stack-group active' : 'chip-stack-group',
       tabindex: '0',
       role: 'button',
-      'aria-label': `${st.fullTitle} : ${st.display}`
+      'aria-label': `${st.display} ${st.label.join(' ')}`
     }, svg);
 
     const stackH = st.chips * chipPitch;
@@ -352,6 +368,13 @@ function renderChipsChart() {
       }, g);
       lbl.textContent = line;
     });
+
+    const ringC = svgEl('rect', {
+      class: 'focus-ring on-light',
+      x: st.x - 58, y: baseY - stackH - 38,
+      width: 116, height: stackH + 38 + 27 + st.label.length * 17 - 8, rx: 10
+    }, g);
+    bindFocusRing(g, ringC);
 
     const activateStack = () => {
       allGroups.forEach((item) => {
@@ -710,6 +733,7 @@ function renderRouletteChart() {
   ];
 
   let currentAngle = 0;
+  const sliceRings = [];
 
   slices.forEach((sl) => {
     const angleSpan = (sl.pct / 100) * 360;
@@ -759,7 +783,17 @@ function renderRouletteChart() {
       }
     });
 
+    gSlice.addEventListener('blur', resetSideText);
+    sliceRings.push({ el: gSlice, d: createSectorPath(0, pieR, startA, endA) });
+
     currentAngle = endA;
+  });
+
+  // Anneaux de focus dessinés par-dessus toutes les parts
+  const ringGroup = svgEl('g', { 'aria-hidden': 'true' }, svg);
+  sliceRings.forEach((r) => {
+    const ringR = svgEl('path', { class: 'focus-ring solid', d: r.d, 'stroke-linejoin': 'round' }, ringGroup);
+    bindFocusRing(r.el, ringR);
   });
 
   svg.addEventListener('mouseleave', resetSideText);
@@ -793,7 +827,7 @@ function renderSlotMachine() {
       reel1: ['1461,'],
       reel2: ['jeux de cartes', 'et de dés', 'interdits'],
       reel3: ['en Angleterre,', 'sauf 12 jours', 'à Noël.'],
-      yearColor: COLOR_RED
+      yearColor: COLOR_GREEN
     },
     {
       reel1: ['1765,'],
@@ -817,7 +851,7 @@ function renderSlotMachine() {
       reel1: ['Avant', '1987,'],
       reel2: ['il fallait', '21 ans pour', 'jouer.'],
       reel3: ['Désormais,', '18 ans.'],
-      yearColor: COLOR_RED
+      yearColor: COLOR_GREEN
     },
     {
       reel1: ['1988,'],
@@ -835,7 +869,7 @@ function renderSlotMachine() {
       reel1: ['Depuis', '2020,'],
       reel2: ['un gendarme', 'des jeux', 'veille :'],
       reel3: ["l'ANJ protège", 'les', 'joueurs.'],
-      yearColor: COLOR_RED
+      yearColor: COLOR_GREEN
     }
   ];
 
@@ -946,8 +980,14 @@ function renderSlotMachine() {
   svgEl('circle', { cx: 645, cy: 98, r: 19, fill: COLOR_GREEN }, leverGroup);
   svgEl('circle', { cx: 639, cy: 92, r: 6, fill: '#86efac', opacity: 0.7 }, leverGroup);
 
+  const ringL = svgEl('rect', {
+    class: 'focus-ring', x: 592, y: 72, width: 80, height: 152, rx: 12
+  }, svg);
+  bindFocusRing(leverGroup, ringL);
+
   function spinSlot() {
     if (isSpinning) return;
+
     isSpinning = true;
 
     leverGroup.setAttribute('transform', 'translate(0, 12)');

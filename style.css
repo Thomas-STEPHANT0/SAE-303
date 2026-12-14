@@ -25,7 +25,11 @@ html {
   scroll-behavior: smooth;
 }
 
-h1, h2, h3, .logo, .pbj-value {
+h1,
+h2,
+h3,
+.logo,
+.pbj-value {
   font-family: var(--font-title);
   font-weight: 400;
 }
@@ -280,7 +284,7 @@ body {
   right: 8%;
   z-index: 3;
   background-color: var(--color-yellow);
-  color: var(--bg-red);
+  color: var(--color-text-dark);
   border: 3px solid var(--color-text-dark);
   padding: 12px 52px 14px;
   text-align: center;
@@ -299,7 +303,7 @@ body {
 
 .pbj-value {
   font-size: 2.6rem;
-  color: var(--bg-red);
+  color: var(--color-text-dark);
   line-height: 1.15;
 }
 
@@ -318,7 +322,7 @@ body {
   align-items: center;
 }
 
-.section > .container {
+.section>.container {
   width: 100%;
 }
 
@@ -456,7 +460,7 @@ body {
 }
 
 .detail-card h3 {
-  color: var(--color-yellow);
+  color: var(--panel-text, #ffffff);
   font-size: 2.5rem;
   font-weight: 400;
   letter-spacing: 0.02em;
@@ -464,7 +468,7 @@ body {
 }
 
 .sector-amount {
-  color: var(--color-yellow);
+  color: var(--panel-text, #ffffff);
   font-size: 2.1rem;
   font-weight: 400;
   margin-top: 4px;
@@ -1142,6 +1146,130 @@ body {
   color: var(--bg-red);
 }
 
+/* MENTIONS LÉGALES */
+.legal-page {
+  background-color: var(--bg-cream);
+  color: var(--color-text-dark);
+  min-height: 100dvh;
+  padding: 118px 0 80px;
+}
+
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  text-decoration: none;
+  margin-bottom: 24px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  background-color: var(--color-white);
+  border: 1.5px solid #d1d5db;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.legal-back:hover {
+  border-color: var(--bg-red);
+  background-color: #fff8f6;
+}
+
+.legal-header {
+  margin-bottom: 36px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--bg-green);
+}
+
+.legal-header h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: var(--color-text-dark);
+  line-height: 1.1;
+  margin-bottom: 10px;
+  margin-top: 20px;
+}
+
+.legal-updated {
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+.legal-card {
+  background-color: var(--color-white);
+  border-radius: 14px;
+  padding: 32px 36px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.legal-section h2 {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--bg-red);
+  margin-bottom: 10px;
+}
+
+.legal-section p {
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: #27272a;
+  margin-bottom: 10px;
+}
+
+.legal-section p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-section a {
+  color: var(--bg-green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-section a:hover {
+  color: var(--bg-red);
+}
+
+.legal-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #27272a;
+  margin-left: 15px;
+}
+
+.legal-list strong {
+  color: var(--color-text-dark);
+}
+
+.legal-notice-box {
+  background-color: #fff8e1;
+  border-left: none;
+  padding: 14px 18px;
+  border-radius: 6px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--color-text-dark);
+}
+
+
+@media (max-width: 768px) {
+  .legal-page {
+    padding: 132px 0 60px;
+  }
+
+  .legal-card {
+    padding: 22px 18px;
+  }
+}
+
+
 /* RESPONSIVE */
 @media (max-width: 1100px) {
   .container {
@@ -1186,13 +1314,13 @@ body {
   }
 
   .footer-sources {
-  max-width: 640px;
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.55;
-  color: var(--color-text-dark);
-  margin: 0;
-}
+    max-width: 640px;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--color-text-dark);
+    margin: 0;
+  }
 }
 
 @media (max-width: 960px) {
@@ -1220,16 +1348,17 @@ body {
   }
 
   .footer-sources {
-  max-width: 640px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.55;
-  color: var(--color-text-dark);
-  margin: 0;
-}
+    max-width: 640px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--color-text-dark);
+    margin: 0;
+  }
 }
 
 @media (max-width: 900px) {
+
   /* Menu burger à la place des liens */
   .nav-container {
     position: relative;
@@ -1360,13 +1489,13 @@ body {
   }
 
   .footer-sources {
-  max-width: 640px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.55;
-  color: var(--color-text-dark);
-  margin: 0;
-}
+    max-width: 640px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--color-text-dark);
+    margin: 0;
+  }
 }
 
 
@@ -1624,3 +1753,47 @@ body {
   box-shadow: none;
   -webkit-tap-highlight-color: transparent;
 }
+
+/* ==========================================================================
+   ACCESSIBILITE (RGAA)
+   ========================================================================== */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px; left: 8px;
+  z-index: 10000;
+  padding: 12px 20px;
+  background: var(--color-yellow);
+  color: var(--color-text-dark);
+  font-weight: 700;
+  border: 3px solid var(--color-text-dark);
+  border-radius: 8px;
+  transform: translateY(-200%);
+  text-decoration: none;
+}
+.skip-link:focus { transform: translateY(0); }
+
+main:focus { outline: none; }
+
+/* Anneaux de focus clavier des éléments SVG (ajoutés par le JS,
+   dessinés par-dessus, sans modifier le rendu des éléments) */
+.focus-ring {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-dasharray: 7 4;
+  opacity: 0;
+  pointer-events: none;
+}
+.focus-ring.visible { opacity: 1; }
+.focus-ring.on-light { stroke: var(--color-text-dark); }
+.focus-ring.solid { stroke-dasharray: none; stroke-width: 4; stroke: var(--color-text-dark); }

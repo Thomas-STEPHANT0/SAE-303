@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+  
   <svg class="svg-defs" aria-hidden="true" focusable="false">
     <defs>
       <pattern id="coin-stripes" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
@@ -26,7 +27,8 @@
       <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>
       </button>
-      <a href="#" class="nav-logo" aria-label="DATA PARIS - Retour en haut">
+      <a href="index.html" class="nav-logo">
+        <span class="visually-hidden">Retour en haut : </span>
         <span class="logo-data">DATA</span>
         <span class="logo-paris">PAR<span class="logo-i">I<span class="logo-diamond" aria-hidden="true">♦</span></span>S</span>
       </a>
@@ -40,6 +42,7 @@
     </div>
   </header>
 
+  <main id="contenu" tabindex="-1">
   <!-- HERO SECTION -->
   <section class="hero">
     <div class="hero-left">
@@ -137,7 +140,7 @@
 
       <div class="marche-grid">
         <div class="marche-visual">
-          <svg id="treemap-svg" viewBox="0 0 540 340" role="img" aria-label="Répartition du marché des jeux d'argent en France en 2025"></svg>
+          <svg id="treemap-svg" viewBox="0 0 540 340" role="group" aria-label="Répartition du marché des jeux d'argent en France en 2025"></svg>
           <p class="chart-caption">Marché des jeux d'argent en France en 2025. <em>(Cliquez sur une carte)</em></p>
         </div>
 
@@ -187,7 +190,7 @@
         </div>
 
         <div class="joueurs-chart-box">
-          <svg id="chips-chart-svg" viewBox="0 0 460 350" role="img" aria-label="Part des adultes de 18 à 75 ans selon leur fréquence de jeu au cours des 12 derniers mois"></svg>
+          <svg id="chips-chart-svg" viewBox="0 0 460 350" role="group" aria-label="Part des adultes de 18 à 75 ans selon leur fréquence de jeu au cours des 12 derniers mois"></svg>
         </div>
       </div>
     </div>
@@ -314,7 +317,7 @@
         </div>
 
         <div class="saviez-wheel-wrap">
-          <svg id="roulette-svg" viewBox="0 0 360 360" role="img" aria-label="Roulette de répartition de 100 € misés : 85 % gains, 8 % taxes, 6 % marge et coûts opérateur, 1 % marketing"></svg>
+          <svg id="roulette-svg" viewBox="0 0 360 360" role="group" aria-label="Roulette de répartition de 100 € misés : 85 % gains, 8 % taxes, 6 % marge et coûts opérateur, 1 % marketing"></svg>
           <p class="roulette-hint">
             Survolez la roulette pour mettre en évidence les textes correspondant aux parts.
           </p>
@@ -345,7 +348,7 @@
       </p>
 
       <div class="slot-machine-wrap">
-        <svg id="slot-machine-svg" viewBox="100 8 580 308" role="img" aria-label="Machine à sous interactive : La chronologie du jeu"></svg>
+        <svg id="slot-machine-svg" viewBox="100 8 580 308" role="group" aria-label="Machine à sous interactive : La chronologie du jeu"></svg>
         <p class="slot-hint" id="slot-hint">
           Cliquez sur le levier vert pour lancer un tirage
         </p>
@@ -375,23 +378,26 @@
     </div>
   </section>
 
+  </main>
+
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-main">
-      <a href="#" class="footer-logo" aria-label="DATA PARIS - Retour en haut">
+      <a href="#" class="footer-logo">
+        <span class="visually-hidden">Retour en haut : </span>
         <span class="logo-data">DATA</span>
         <span class="logo-paris">PAR<span class="logo-i">I<span class="logo-diamond" aria-hidden="true">♦</span></span>S</span>
       </a>
 
       <p class="footer-sources">
         <strong>Sources indicatives :</strong>
-        <a href="https://anj.fr/" target="_blank" rel="noopener noreferrer">ANJ</a>,
-        <a href="https://www.ofdt.fr/" target="_blank" rel="noopener noreferrer">OFDT</a>,
-        <a href="https://www.ccomptes.fr/" target="_blank" rel="noopener noreferrer">CPO</a>,
-        <a href="https://www.fdj.fr/" target="_blank" rel="noopener noreferrer">FDJ</a>,
-        <a href="https://www.who.int/fr" target="_blank" rel="noopener noreferrer">Organisation Mondiale de la Santé</a>,
-        <a href="https://fr.wikipedia.org/wiki/Jeux_d%27argent_en_France" target="_blank" rel="noopener noreferrer">Wikipédia</a>,
-        <a href="https://www.unibet.fr/" target="_blank" rel="noopener noreferrer">UNIBET</a>.
+        <a href="https://anj.fr/sites/default/files/2026-04/Bilan%20%C3%A9conomique%202025.pdf" target="_blank" rel="noopener noreferrer">ANJ</a>,
+        <a href="https://www.ofdt.fr/glossaire/jeux-de-grattage" target="_blank" rel="noopener noreferrer">OFDT</a>,
+        <a href="https://www.ccomptes.fr/sites/default/files/2024-12/20241223-Note-Rationaliser-la-fiscalite-des-jeux-dargent-et-de-hasard_0.pdf" target="_blank" rel="noopener noreferrer">CPO</a>,
+        <a href="https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/02/FCBWR166662_20260223.pdf" target="_blank" rel="noopener noreferrer">FDJ</a>,
+        <a href="https://www.who.int/fr/news-room/fact-sheets/detail/gambling" target="_blank" rel="noopener noreferrer">Organisation Mondiale de la Santé</a>,
+        <a href="https://fr.wikipedia.org/wiki/Jeux_d'argent_en_France" target="_blank" rel="noopener noreferrer">Wikipédia</a>,
+        <a href="https://www.jeu-argent.be/article-histoire-evolution-des-jeux-argent-a-travers-le-temps.html" target="_blank" rel="noopener noreferrer">UNIBET</a>.
       </p>
     </div>
 

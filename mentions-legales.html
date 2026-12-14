@@ -8,150 +8,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Righteous&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <style>
-    .legal-page {
-      background-color: var(--bg-cream);
-      color: var(--color-text-dark);
-      min-height: 100dvh;
-      padding: 118px 0 80px;
-    }
-
-    .legal-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--color-text-dark);
-      text-decoration: none;
-      margin-bottom: 24px;
-      padding: 8px 14px;
-      border-radius: 7px;
-      background-color: var(--color-white);
-      border: 1.5px solid #d1d5db;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .legal-back:hover {
-      border-color: var(--bg-red);
-      background-color: #fff8f6;
-    }
-
-    .legal-header {
-      margin-bottom: 36px;
-      padding-bottom: 20px;
-      border-bottom: 2px solid var(--bg-green);
-    }
-
-    .legal-kicker {
-      display: inline-block;
-      background-color: var(--color-yellow);
-      color: var(--color-text-dark);
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 4px 10px;
-      border-radius: 5px;
-      margin-bottom: 12px;
-    }
-
-    .legal-header h1 {
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      color: var(--color-text-dark);
-      line-height: 1.1;
-      margin-bottom: 10px;
-    }
-
-    .legal-updated {
-      font-size: 0.85rem;
-      color: #4b5563;
-    }
-
-    .legal-card {
-      background-color: var(--color-white);
-      border-radius: 14px;
-      padding: 32px 36px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .legal-section h2 {
-      font-family: var(--font-body);
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--bg-red);
-      margin-bottom: 10px;
-    }
-
-    .legal-section p {
-      font-size: 0.9rem;
-      line-height: 1.68;
-      color: #27272a;
-      margin-bottom: 10px;
-    }
-
-    .legal-section p:last-child {
-      margin-bottom: 0;
-    }
-
-    .legal-section a {
-      color: var(--bg-green);
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .legal-section a:hover {
-      color: var(--bg-red);
-    }
-
-    .legal-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.9rem;
-      color: #27272a;
-    }
-
-    .legal-list strong {
-      color: var(--color-text-dark);
-    }
-
-   .legal-notice-box {
-  background-color: #fff8e1;
-  border-left: none;
-  padding: 14px 18px;
-  border-radius: 6px;
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: var(--color-text-dark);
-}
-
-    @media (max-width: 768px) {
-      .legal-page {
-        padding: 132px 0 60px;
-      }
-
-      .legal-card {
-        padding: 22px 18px;
-      }
-    }
-  </style>
 </head>
 <body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
 
   <!-- NAVBAR -->
   <header class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="nav-logo" aria-label="DATA PARIS - Retour à l'accueil">
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" class="nav-logo">
+        <span class="visually-hidden">Retour à l'accueil : </span>
         <span class="logo-data">DATA</span>
         <span class="logo-paris">PAR<span class="logo-i">I<span class="logo-diamond" aria-hidden="true">♦</span></span>S</span>
       </a>
-      <nav class="nav-links" aria-label="Navigation principale">
+      <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
         <a href="index.html#marche">Le marché</a>
         <a href="index.html#joueurs">Les joueurs</a>
         <a href="index.html#gratter">Carte à gratter</a>
@@ -161,12 +33,11 @@
     </div>
   </header>
 
-  <main class="legal-page">
+  <main class="legal-page" id="contenu" tabindex="-1">
     <div class="container">
       <a href="index.html" class="legal-back">← Retour à la visualisation</a>
 
       <header class="legal-header">
-        <span class="legal-kicker">Informations réglementaires</span>
         <h1>MENTIONS LÉGALES</h1>
         <p class="legal-updated">Dernière mise à jour : décembre 2026</p>
       </header>
@@ -233,7 +104,22 @@
         </section>
 
         <section class="legal-section">
-          <h2>7. Prévention et aide aux joueurs</h2>
+          <h2>7. Accessibilité</h2>
+          <p>
+            Ce site a été conçu en tenant compte des recommandations du Référentiel Général d'Amélioration de l'Accessibilité (<strong>RGAA</strong>). Il est <strong>partiellement conforme</strong> : certaines règles sont respectées, d'autres restent à améliorer.
+          </p>
+          <ul class="legal-list">
+            <li><strong> Structure de la page :</strong> le contenu est organisé en zones identifiables (en-tête, navigation, contenu principal, pied de page) et un lien « Aller au contenu principal » permet d'éviter le menu lors d'une navigation au clavier (critères 12.6 et 12.7).</li>
+            <li><strong> Navigation au clavier :</strong> les éléments interactifs des visualisations (cartes du marché, piles de jetons, roulette, levier de la machine à sous) sont utilisables au clavier et affichent un contour de focus visible.</li>
+            <li><strong>Commande vocale et lecteurs d'écran :</strong> les noms accessibles des éléments interactifs reprennent le texte affiché. Le menu de navigation reste utilisable sur mobile.</li>
+          </ul><br>
+          <p>
+            <strong>Contenus non conformes :</strong> certains contrastes de couleurs (notamment quelques textes jaunes sur fond vert ou verts sur fond crème), les tickets à gratter, qui ne fonctionnent qu'à la souris ou au toucher, et la prise en compte de la préférence système « réduire les animations » ne respectent pas encore les exigences du RGAA.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>8. Prévention et aide aux joueurs</h2>
           <div class="legal-notice-box">
             <strong>Jouer comporte des risques :</strong> endettement, isolement, dépendance. Pour être aidé gratuitement et de manière confidentielle, contactez <a href="https://www.joueurs-info-service.fr/" target="_blank" rel="noopener noreferrer">Joueurs Info Service</a>.
           </div>
@@ -245,20 +131,21 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-main">
-      <a href="index.html" class="footer-logo" aria-label="DATA PARIS - Retour à l'accueil">
+      <a href="index.html" class="footer-logo">
+        <span class="visually-hidden">Retour à l'accueil : </span>
         <span class="logo-data">DATA</span>
         <span class="logo-paris">PAR<span class="logo-i">I<span class="logo-diamond" aria-hidden="true">♦</span></span>S</span>
       </a>
 
       <p class="footer-sources">
         <strong>Sources indicatives :</strong>
-        <a href="https://anj.fr/" target="_blank" rel="noopener noreferrer">ANJ</a>,
-        <a href="https://www.ofdt.fr/" target="_blank" rel="noopener noreferrer">OFDT</a>,
-        <a href="https://www.ccomptes.fr/" target="_blank" rel="noopener noreferrer">CPO</a>,
-        <a href="https://www.fdj.fr/" target="_blank" rel="noopener noreferrer">FDJ</a>,
-        <a href="https://www.who.int/fr" target="_blank" rel="noopener noreferrer">Organisation Mondiale de la Santé</a>,
-        <a href="https://fr.wikipedia.org/wiki/Jeux_d%27argent_en_France" target="_blank" rel="noopener noreferrer">Wikipédia</a>,
-        <a href="https://www.unibet.fr/" target="_blank" rel="noopener noreferrer">UNIBET</a>.
+        <a href="https://anj.fr/sites/default/files/2026-04/Bilan%20%C3%A9conomique%202025.pdf" target="_blank" rel="noopener noreferrer">ANJ</a>,
+        <a href="https://www.ofdt.fr/glossaire/jeux-de-grattage" target="_blank" rel="noopener noreferrer">OFDT</a>,
+        <a href="https://www.ccomptes.fr/sites/default/files/2024-12/20241223-Note-Rationaliser-la-fiscalite-des-jeux-dargent-et-de-hasard_0.pdf" target="_blank" rel="noopener noreferrer">CPO</a>,
+        <a href="https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2026/02/FCBWR166662_20260223.pdf" target="_blank" rel="noopener noreferrer">FDJ</a>,
+        <a href="https://www.who.int/fr/news-room/fact-sheets/detail/gambling" target="_blank" rel="noopener noreferrer">Organisation Mondiale de la Santé</a>,
+        <a href="https://fr.wikipedia.org/wiki/Jeux_d'argent_en_France" target="_blank" rel="noopener noreferrer">Wikipédia</a>,
+        <a href="https://www.jeu-argent.be/article-histoire-evolution-des-jeux-argent-a-travers-le-temps.html" target="_blank" rel="noopener noreferrer">UNIBET</a>.
       </p>
     </div>
 
@@ -268,5 +155,6 @@
     </div>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
