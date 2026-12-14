@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentions légales — DATA PARIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .legal-page {
+      background-color: var(--bg-cream);
+      color: var(--color-text-dark);
+      min-height: 100dvh;
+      padding: 118px 0 80px;
+    }
+
+    .legal-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-text-dark);
+      text-decoration: none;
+      margin-bottom: 24px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      background-color: var(--color-white);
+      border: 1.5px solid #d1d5db;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .legal-back:hover {
+      border-color: var(--bg-red);
+      background-color: #fff8f6;
+    }
+
+    .legal-header {
+      margin-bottom: 36px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--bg-green);
+    }
+
+    .legal-kicker {
+      display: inline-block;
+      background-color: var(--color-yellow);
+      color: var(--color-text-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 5px;
+      margin-bottom: 12px;
+    }
+
+    .legal-header h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--color-text-dark);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .legal-updated {
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+
+    .legal-card {
+      background-color: var(--color-white);
+      border-radius: 14px;
+      padding: 32px 36px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .legal-section h2 {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--bg-red);
+      margin-bottom: 10px;
+    }
+
+    .legal-section p {
+      font-size: 0.9rem;
+      line-height: 1.68;
+      color: #27272a;
+      margin-bottom: 10px;
+    }
+
+    .legal-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal-section a {
+      color: var(--bg-green);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .legal-section a:hover {
+      color: var(--bg-red);
+    }
+
+    .legal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: #27272a;
+    }
+
+    .legal-list strong {
+      color: var(--color-text-dark);
+    }
+
+   .legal-notice-box {
+  background-color: #fff8e1;
+  border-left: none;
+  padding: 14px 18px;
+  border-radius: 6px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--color-text-dark);
+}
+
+    @media (max-width: 768px) {
+      .legal-page {
+        padding: 132px 0 60px;
+      }
+
+      .legal-card {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" aria-label="DATA PARIS - Retour à l'accueil">
+        <span class="logo-data">DATA</span>
+        <span class="logo-paris">PAR<span class="logo-i">I<span class="logo-diamond" aria-hidden="true">♦</span></span>S</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="index.html#marche">Le marché</a>
+        <a href="index.html#joueurs">Les joueurs</a>
+        <a href="index.html#gratter">Carte à gratter</a>
+        <a href="index.html#histoire">L'histoire</a>
+      </nav>
+      <a href="index.html#prevention" class="btn-aide">Besoin d'aide ?</a>
+    </div>
+  </header>
+
+  <main class="legal-page">
+    <div class="container">
+      <a href="index.html" class="legal-back">← Retour à la visualisation</a>
+
+      <header class="legal-header">
+        <span class="legal-kicker">Informations réglementaires</span>
+        <h1>MENTIONS LÉGALES</h1>
+        <p class="legal-updated">Dernière mise à jour : décembre 2026</p>
+      </header>
+
+      <div class="legal-card">
+        <section class="legal-section">
+          <h2>1. Éditeur du site</h2>
+          <p>
+            Le site <strong>DATA PARIS</strong> est un projet éditorial et de data visualisation consacré à l'industrie des jeux d'argent en France.
+          </p>
+          <ul class="legal-list">
+            <li><strong>Éditeur :</strong> Romane HAMEL, Sabrina MIRVAL, Thomas STEPHANT - projet étudiant DATA PARIS</li>
+            <li><strong>Statut :</strong> Projet pédagogique</li>
+            <li><strong>Adresse de contact :</strong> thomas.stephant@edu.univ-eiffel.fr</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>2. Hébergement</h2>
+          <p>
+            Le site est hébergé via :
+          </p>
+          <ul class="legal-list">
+            <li><strong>Hébergeur :</strong> GitHub, Inc. — 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis</li>
+            <li><strong>Site web de l'hébergeur :</strong> <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">https://pages.github.com/</a></li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>3. Nature des données et sources</h2>
+          <p>
+            Les chiffres, graphiques et repères chronologiques présentés sur ce site sont fournis à titre informatif et pédagogique à partir de sources publiques et indicatives (notamment l'Autorité Nationale des Jeux — <a href="https://anj.fr/" target="_blank" rel="noopener noreferrer">ANJ</a>, l'Observatoire Français des Drogues et des Tendances Addictives — <a href="https://www.ofdt.fr/" target="_blank" rel="noopener noreferrer">OFDT</a>, les rapports publics, opérateurs et ressources documentaires cités en pied de page).
+          </p>
+          <p>
+            Malgré le soin apporté à la mise en forme et à la relecture des données, des écarts de périmètre, de millésime ou d'arrondis peuvent exister selon les publications d'origine. Ce site ne constitue ni un conseil financier, ni un conseil juridique, ni une incitation au jeu.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>4. Propriété intellectuelle</h2>
+          <p>
+            L'ensemble des contenus originaux de ce site — textes, architecture, interfaces interactives, illustrations vectorielles natives (SVG), animations et feuilles de style — est protégé par le droit de la propriété intellectuelle, sauf mention contraire ou éléments tiers cités à titre illustratif.
+          </p>
+          <p>
+            Toute reproduction, représentation, adaptation ou diffusion, totale ou partielle, sans autorisation préalable de l'éditeur est interdite en dehors des exceptions prévues par la loi.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>5. Données personnelles et cookies</h2>
+          <p>
+            Ce site n'exige pas la création de compte utilisateur et ne dépose pas de traceurs publicitaires intrusifs. Les interactions effectuées sur les éléments interactifs (treemap, piles de jetons, tickets à gratter, roulette, machine à sous) s'exécutent localement dans votre navigateur.
+          </p>
+          <p>
+            Pour toute question relative au site ou à une demande de rectification, vous pouvez écrire à <a href="mailto:thomas.stephant@edu.univ-eiffel.fr">thomas.stephant@edu.univ-eiffel.fr</a>.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>6. Prévention et aide aux joueurs</h2>
+          <div class="legal-notice-box">
+            <strong>Jouer comporte des risques :</strong> endettement, isolement, dépendance. Pour être aidé gratuitement et de manière confidentielle, contactez <a href="https://www.joueurs-info-service.fr/" target="_blank" rel="noopener noreferrer">Joueurs Info Service</a>.
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a href="index.html" class="footer-logo" aria-label="DATA PARIS - Retour à l'accueil">
+        <span class="logo-data">DATA</span>
+        <span class="logo-paris">PAR<span class="logo-i">I<span class="logo-diamond" aria-hidden="true">♦</span></span>S</span>
+      </a>
+
+      <p class="footer-sources">
+        <strong>Sources indicatives :</strong>
+        <a href="https://anj.fr/" target="_blank" rel="noopener noreferrer">ANJ</a>,
+        <a href="https://www.ofdt.fr/" target="_blank" rel="noopener noreferrer">OFDT</a>,
+        <a href="https://www.ccomptes.fr/" target="_blank" rel="noopener noreferrer">CPO</a>,
+        <a href="https://www.fdj.fr/" target="_blank" rel="noopener noreferrer">FDJ</a>,
+        <a href="https://www.who.int/fr" target="_blank" rel="noopener noreferrer">Organisation Mondiale de la Santé</a>,
+        <a href="https://fr.wikipedia.org/wiki/Jeux_d%27argent_en_France" target="_blank" rel="noopener noreferrer">Wikipédia</a>,
+        <a href="https://www.unibet.fr/" target="_blank" rel="noopener noreferrer">UNIBET</a>.
+      </p>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 - Data Paris. Tous droits réservés.</span>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </div>
+  </footer>
+
+</body>
+</html>
