@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+  initNavToggle();
   renderTreemapCards();
   renderChipsChart();
   initScratchTickets();
@@ -7,6 +8,22 @@ document.addEventListener('DOMContentLoaded', () => {
   renderSlotMachine();
 });
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const COLOR_RED = '#e52e21';
+const COLOR_SUIT_RED = '#d31a0f';
+const COLOR_YELLOW = '#ffc61a';
+const COLOR_GREEN = '#419969';
+const COLOR_CREAM = '#f9f4e1';
+const COLOR_DARK = '#1e1e1e';
+
+/* Petit utilitaire pour créer un élément SVG avec ses attributs */
+function svgEl(tag, attrs, parent) {
+  const node = document.createElementNS(SVG_NS, tag);
+  Object.keys(attrs || {}).forEach((key) => node.setAttribute(key, attrs[key]));
+  if (parent) parent.appendChild(node);
+  return node;
+}
+
 /* ==========================================================================
    1. SECTION 01 : TREEMAP CARTES À JOUER (SVG NATIF)
    ========================================================================== */
@@ -14,197 +31,169 @@ function renderTreemapCards() {
   const svg = document.getElementById('treemap-svg');
   if (!svg) return;
   svg.innerHTML = '';
+  svg.setAttribute('viewBox', '0 0 670 484');
 
   const sectors = [
     {
       id: 'loterie',
-      title: 'LOTERIE / FDJU',
-      amount: '6,95 Md€',
+      title: 'LOTERIE',
+      lines: ['LOTERIE'],
+      amount: '4,40 Md€',
       rank: '9',
       suit: '♦',
-      color: '#d93829',
-      x: 4, y: 4, w: 205, h: 332,
-      fontSize: 19,
-      desc: "C'est le premier segment du marché. Elle regroupe les tirages (comme l'Euromillions) et les tickets à gratter, vendus en points de vente et en ligne (6 950 M€ sur l'activité sous droits exclusifs en 2025)."
+      color: COLOR_SUIT_RED,
+      x: 0, y: 0, w: 313, h: 484,
+      titleSize: 40, amountSize: 34, cornerSize: 36,
+      desc: "C'est le premier segment du marché. Elle regroupe les tirages (comme l'Euromillions) et les tickets à gratter, vendus en points de vente et en ligne."
     },
     {
       id: 'casino',
       title: 'CASINO TERRESTRE',
+      lines: ['CASINO TERRESTRE'],
       amount: '2,82 Md€',
       rank: '7',
-      suit: '♣',
-      color: '#1e1e1e',
-      x: 217, y: 4, w: 319, h: 146,
-      fontSize: 16,
-      desc: "Ce sont les établissements de jeu physiques, où l'on vient jouer sur des machines à sous ou à des tables, et qui accueillent des millions de visiteurs chaque année (2 816 M€ en 2025)."
+      suit: '♠',
+      color: COLOR_DARK,
+      x: 326, y: 0, w: 344, h: 223,
+      titleSize: 28, amountSize: 24, cornerSize: 24,
+      desc: "Ce sont les établissements de jeu physiques, où l'on vient jouer sur des machines à sous ou à des tables, et qui accueillent des millions de visiteurs chaque année."
     },
     {
       id: 'paris-sportifs',
       title: 'PARIS SPORTIF EN LIGNE',
+      lines: ['PARIS', 'SPORTIF EN', 'LIGNE'],
       amount: '1,77 Md€',
       rank: '5',
       suit: '♥',
-      color: '#d93829',
-      x: 217, y: 158, w: 154, h: 178,
-      fontSize: 12,
-      desc: "Les joueurs parient sur des matchs et des compétitions depuis un site ou une application, et c'est le segment en ligne qui progresse le plus vite (1 766 M€ en 2025)."
+      color: COLOR_SUIT_RED,
+      x: 326, y: 235, w: 160, h: 249,
+      titleSize: 21, amountSize: 17, cornerSize: 20,
+      desc: "Les joueurs parient sur des matchs et des compétitions depuis un site ou une application, et c'est le segment en ligne qui progresse le plus vite."
     },
     {
       id: 'pmu',
       title: 'PMU',
+      lines: ['PMU'],
       amount: '1,65 Md€',
       rank: '4',
       suit: '♣',
-      color: '#1e1e1e',
-      x: 379, y: 158, w: 157, h: 86,
-      fontSize: 11,
-      desc: "C'est le pari sur les courses de chevaux, joué surtout en point de vente, qui perd des joueurs d'année en année (1 651 M€ en 2025)."
+      color: COLOR_DARK,
+      x: 498, y: 235, w: 172, h: 113,
+      titleSize: 16, amountSize: 13, cornerSize: 13,
+      desc: "C'est le pari sur les courses de chevaux, joué surtout en point de vente, qui perd des joueurs d'année en année."
     },
     {
       id: 'cercle',
       title: 'JEU DE CERCLE EN LIGNE',
+      lines: ['JEU DE', 'CERCLE EN', 'LIGNE'],
       amount: '0,53 Md€',
       rank: '3',
       suit: '♦',
-      color: '#d93829',
-      x: 379, y: 252, w: 76, h: 84,
-      fontSize: 7.5,
-      desc: "Ce segment correspond surtout au poker, joué sur internet contre d'autres joueurs, avec des tournois et des parties d'argent (525 M€ en 2025)."
+      color: COLOR_SUIT_RED,
+      x: 498, y: 360, w: 83, h: 124,
+      titleSize: 9.5, amountSize: 8, cornerSize: 9,
+      desc: "Ce segment correspond surtout au poker, joué sur internet contre d'autres joueurs, avec des tournois et des parties d'argent."
     },
     {
       id: 'clubs',
       title: 'CLUBS DE JEUX',
+      lines: ['CLUBS DE', 'JEUX'],
       amount: '0,10 Md€',
       rank: '2',
       suit: '♦',
-      color: '#d93829',
-      x: 461, y: 252, w: 75, h: 84,
-      fontSize: 7.5,
-      desc: "Ce sont les cercles de jeux parisiens, un tout petit segment réservé à des jeux de table (97 M€ pour les clubs de jeux en 2025)."
+      color: COLOR_SUIT_RED,
+      x: 587, y: 360, w: 83, h: 124,
+      titleSize: 9.5, amountSize: 8, cornerSize: 9,
+      desc: "Ce sont les cercles de jeux parisiens, un tout petit segment réservé à des jeux de table."
     }
   ];
 
-  const ns = 'http://www.w3.org/2000/svg';
+  function createCornerIndex(parent, x, y, rank, suit, color, size, rotateDeg) {
+    const gCorner = svgEl('g', { transform: `translate(${x}, ${y}) rotate(${rotateDeg})` }, parent);
 
-  function createCornerIndex(parent, x, y, rank, suit, color, isSmall, rotateDeg) {
-    const gCorner = document.createElementNS(ns, 'g');
-    gCorner.setAttribute('transform', `translate(${x}, ${y}) rotate(${rotateDeg})`);
-
-    const rankFontSize = isSmall ? 9.5 : 15;
-    const suitFontSize = isSmall ? 9.5 : 14;
-    const gapY = isSmall ? 9.5 : 14;
-
-    const rankEl = document.createElementNS(ns, 'text');
-    rankEl.setAttribute('x', '0');
-    rankEl.setAttribute('y', '0');
-    rankEl.setAttribute('text-anchor', 'middle');
-    rankEl.setAttribute('dominant-baseline', 'middle');
-    rankEl.setAttribute('font-family', 'Poppins, sans-serif');
-    rankEl.setAttribute('font-weight', '800');
-    rankEl.setAttribute('font-size', rankFontSize);
-    rankEl.setAttribute('fill', color);
+    const rankEl = svgEl('text', {
+      x: 0, y: 0,
+      'text-anchor': 'middle',
+      'dominant-baseline': 'middle',
+      'font-family': 'Righteous, Poppins, sans-serif',
+      'font-size': size,
+      fill: color
+    }, gCorner);
     rankEl.textContent = rank;
-    gCorner.appendChild(rankEl);
 
-    const suitEl = document.createElementNS(ns, 'text');
-    suitEl.setAttribute('x', '0');
-    suitEl.setAttribute('y', gapY);
-    suitEl.setAttribute('text-anchor', 'middle');
-    suitEl.setAttribute('dominant-baseline', 'middle');
-    suitEl.setAttribute('font-family', 'Poppins, sans-serif');
-    suitEl.setAttribute('font-weight', '800');
-    suitEl.setAttribute('font-size', suitFontSize);
-    suitEl.setAttribute('fill', color);
+    const suitEl = svgEl('text', {
+      x: 0, y: size * 0.95,
+      'text-anchor': 'middle',
+      'dominant-baseline': 'middle',
+      'font-family': 'Poppins, sans-serif',
+      'font-size': size * 0.95,
+      fill: color
+    }, gCorner);
     suitEl.textContent = suit;
-    gCorner.appendChild(suitEl);
-
-    parent.appendChild(gCorner);
   }
 
-  sectors.forEach((s, index) => {
-    const g = document.createElementNS(ns, 'g');
-    g.setAttribute('class', 'treemap-card');
-    g.setAttribute('tabindex', '0');
-    g.setAttribute('role', 'button');
-    g.setAttribute('aria-label', `${s.title} : ${s.amount}`);
+  const rects = [];
 
-    const rect = document.createElementNS(ns, 'rect');
-    rect.setAttribute('x', s.x);
-    rect.setAttribute('y', s.y);
-    rect.setAttribute('width', s.w);
-    rect.setAttribute('height', s.h);
-    rect.setAttribute('rx', '10');
-    rect.setAttribute('fill', '#ffffff');
-    rect.setAttribute('stroke', index === 0 ? '#f7c325' : '#1e1e1e');
-    rect.setAttribute('stroke-width', index === 0 ? '3.5' : '2');
-    rect.setAttribute('data-card-bg', 'true');
-    g.appendChild(rect);
+  sectors.forEach((s) => {
+    const g = svgEl('g', {
+      class: 'treemap-card',
+      tabindex: '0',
+      role: 'button',
+      'aria-label': `${s.title} : ${s.amount}`
+    }, svg);
 
-    const inner = document.createElementNS(ns, 'rect');
-    inner.setAttribute('x', s.x + 5);
-    inner.setAttribute('y', s.y + 5);
-    inner.setAttribute('width', s.w - 10);
-    inner.setAttribute('height', s.h - 10);
-    inner.setAttribute('rx', '6');
-    inner.setAttribute('fill', 'none');
-    inner.setAttribute('stroke', '#d93829');
-    inner.setAttribute('stroke-width', '1');
-    g.appendChild(inner);
+    const radius = s.w > 200 ? 14 : 10;
+    const rect = svgEl('rect', {
+      x: s.x, y: s.y, width: s.w, height: s.h, rx: radius,
+      fill: '#ffffff', stroke: 'none', 'data-card-bg': 'true'
+    }, g);
+    rects.push(rect);
 
-    const isSmall = s.w < 160;
-    const padX = isSmall ? 15 : 22;
-    const padY = isSmall ? 18 : 26;
+    const inset = s.w > 200 ? 11 : s.w > 100 ? 8 : 6;
+    svgEl('rect', {
+      x: s.x + inset, y: s.y + inset,
+      width: s.w - inset * 2, height: s.h - inset * 2,
+      rx: radius - 4, fill: 'none', stroke: COLOR_RED, 'stroke-width': s.w > 100 ? 1.8 : 1.2
+    }, g);
 
-    createCornerIndex(g, s.x + padX, s.y + padY, s.rank, s.suit, s.color, isSmall, 0);
-    createCornerIndex(g, s.x + s.w - padX, s.y + s.h - padY, s.rank, s.suit, s.color, isSmall, 180);
+    const padX = s.cornerSize * 0.95 + inset;
+    const padY = s.cornerSize * 0.95 + inset + 4;
+    createCornerIndex(g, s.x + padX, s.y + padY, s.rank, s.suit, s.color, s.cornerSize, 0);
+    createCornerIndex(g, s.x + s.w - padX, s.y + s.h - padY, s.rank, s.suit, s.color, s.cornerSize, 180);
 
-    let lines = [s.title];
-    if (s.id === 'loterie') {
-      lines = ['LOTERIE /', 'FDJU'];
-    } else if (s.id === 'paris-sportifs') {
-      lines = ['PARIS', 'SPORTIF EN', 'LIGNE'];
-    } else if (s.id === 'cercle') {
-      lines = ['JEU DE', 'CERCLE EN', 'LIGNE'];
-    } else if (s.id === 'clubs') {
-      lines = ['CLUBS DE', 'JEUX'];
-    }
-
-    const lineHeight = s.fontSize + 3;
-    const totalHeight = lines.length * lineHeight;
+    const lineHeight = s.titleSize * 1.15;
+    const blockHeight = s.lines.length * lineHeight + s.amountSize * 1.3;
     const centerX = s.x + s.w / 2;
-    const startY = s.y + s.h / 2 - totalHeight / 2 + s.fontSize * 0.4;
+    let currentY = s.y + s.h / 2 - blockHeight / 2 + s.titleSize * 0.85;
 
-    lines.forEach((line, idx) => {
-      const titleEl = document.createElementNS(ns, 'text');
-      titleEl.setAttribute('x', centerX);
-      titleEl.setAttribute('y', startY + idx * lineHeight);
-      titleEl.setAttribute('text-anchor', 'middle');
-      titleEl.setAttribute('font-family', 'Poppins, sans-serif');
-      titleEl.setAttribute('font-weight', '800');
-      titleEl.setAttribute('font-size', s.fontSize);
-      titleEl.setAttribute('fill', '#1e1e1e');
+    s.lines.forEach((line) => {
+      const titleEl = svgEl('text', {
+        x: centerX, y: currentY.toFixed(1),
+        'text-anchor': 'middle',
+        'font-family': 'Righteous, Poppins, sans-serif',
+        'font-size': s.titleSize,
+        fill: COLOR_DARK
+      }, g);
       titleEl.textContent = line;
-      g.appendChild(titleEl);
+      currentY += lineHeight;
     });
 
-    const amountEl = document.createElementNS(ns, 'text');
-    amountEl.setAttribute('x', centerX);
-    amountEl.setAttribute('y', startY + lines.length * lineHeight + 2);
-    amountEl.setAttribute('text-anchor', 'middle');
-    amountEl.setAttribute('font-family', 'Poppins, sans-serif');
-    amountEl.setAttribute('font-weight', '500');
-    amountEl.setAttribute('font-size', Math.max(7, s.fontSize - 2));
-    amountEl.setAttribute('fill', '#333333');
+    const amountEl = svgEl('text', {
+      x: centerX, y: (currentY + s.amountSize * 0.1).toFixed(1),
+      'text-anchor': 'middle',
+      'font-family': 'Poppins, sans-serif',
+      'font-weight': '400',
+      'font-size': s.amountSize,
+      fill: COLOR_DARK
+    }, g);
     amountEl.textContent = s.amount;
-    g.appendChild(amountEl);
 
     const selectCard = () => {
-      svg.querySelectorAll('rect[data-card-bg="true"]').forEach((el) => {
-        el.setAttribute('stroke', '#1e1e1e');
-        el.setAttribute('stroke-width', '2');
+      rects.forEach((el) => {
+        el.setAttribute('stroke', 'none');
       });
-      rect.setAttribute('stroke', '#f7c325');
-      rect.setAttribute('stroke-width', '3.5');
+      rect.setAttribute('stroke', COLOR_YELLOW);
+      rect.setAttribute('stroke-width', '4');
 
       document.getElementById('sector-title').textContent = s.title;
       document.getElementById('sector-amount').textContent = s.amount;
@@ -218,8 +207,6 @@ function renderTreemapCards() {
         selectCard();
       }
     });
-
-    svg.appendChild(g);
   });
 }
 
@@ -230,195 +217,155 @@ function renderChipsChart() {
   const svg = document.getElementById('chips-chart-svg');
   if (!svg) return;
   svg.innerHTML = '';
-  const ns = 'http://www.w3.org/2000/svg';
+  svg.setAttribute('viewBox', '0 0 520 510');
 
   const detailBox = document.getElementById('profil-detail-box');
   const badgeEl = document.getElementById('profil-badge');
   const titleEl = document.getElementById('profil-title');
   const descEl = document.getElementById('profil-desc');
 
-  const title1 = document.createElementNS(ns, 'text');
-  title1.setAttribute('x', '230');
-  title1.setAttribute('y', '24');
-  title1.setAttribute('text-anchor', 'middle');
-  title1.setAttribute('font-family', 'Poppins, sans-serif');
-  title1.setAttribute('font-weight', '700');
-  title1.setAttribute('font-size', '11');
-  title1.setAttribute('fill', '#1e1e1e');
-  title1.textContent = 'Part des adultes de 18 à 75 ans selon leur';
-  svg.appendChild(title1);
+  const baseY = 455;
+  const axisX = 70;
+  const unit = 3.5; // pixels par point de pourcentage
 
-  const title2 = document.createElementNS(ns, 'text');
-  title2.setAttribute('x', '230');
-  title2.setAttribute('y', '39');
-  title2.setAttribute('text-anchor', 'middle');
-  title2.setAttribute('font-family', 'Poppins, sans-serif');
-  title2.setAttribute('font-weight', '700');
-  title2.setAttribute('font-size', '11');
-  title2.setAttribute('fill', '#1e1e1e');
-  title2.textContent = 'fréquence de jeu au cours des 12 derniers mois';
-  svg.appendChild(title2);
+  ['Part des adultes de 18 à 75 ans selon leur', 'fréquence de jeu au cours des 12 derniers mois'].forEach((line, i) => {
+    const t = svgEl('text', {
+      x: 280, y: 28 + i * 24,
+      'text-anchor': 'middle',
+      'font-family': 'Poppins, sans-serif',
+      'font-weight': '500',
+      'font-size': 17,
+      fill: COLOR_DARK
+    }, svg);
+    t.textContent = line;
+  });
 
-  const yAxis = document.createElementNS(ns, 'line');
-  yAxis.setAttribute('x1', '54');
-  yAxis.setAttribute('y1', '58');
-  yAxis.setAttribute('x2', '54');
-  yAxis.setAttribute('y2', '290');
-  yAxis.setAttribute('stroke', '#1e1e1e');
-  yAxis.setAttribute('stroke-width', '1.5');
-  svg.appendChild(yAxis);
+  // Axes
+  svgEl('line', { x1: axisX, y1: baseY, x2: axisX, y2: 84, stroke: COLOR_DARK, 'stroke-width': 3 }, svg);
+  svgEl('polyline', { points: `${axisX - 10},100 ${axisX},84 ${axisX + 10},100`, fill: 'none', stroke: COLOR_DARK, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+  svgEl('line', { x1: axisX, y1: baseY, x2: 508, y2: baseY, stroke: COLOR_DARK, 'stroke-width': 3 }, svg);
+  svgEl('polyline', { points: `494,${baseY - 10} 508,${baseY} 494,${baseY + 10}`, fill: 'none', stroke: COLOR_DARK, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
 
-  const yArrow = document.createElementNS(ns, 'polyline');
-  yArrow.setAttribute('points', '49,65 54,57 59,65');
-  yArrow.setAttribute('fill', 'none');
-  yArrow.setAttribute('stroke', '#1e1e1e');
-  yArrow.setAttribute('stroke-width', '1.5');
-  svg.appendChild(yArrow);
-
-  const xAxis = document.createElementNS(ns, 'line');
-  xAxis.setAttribute('x1', '54');
-  xAxis.setAttribute('y1', '290');
-  xAxis.setAttribute('x2', '438');
-  xAxis.setAttribute('y2', '290');
-  xAxis.setAttribute('stroke', '#1e1e1e');
-  xAxis.setAttribute('stroke-width', '1.5');
-  svg.appendChild(xAxis);
-
-  const xArrow = document.createElementNS(ns, 'polyline');
-  xArrow.setAttribute('points', '431,285 439,290 431,295');
-  xArrow.setAttribute('fill', 'none');
-  xArrow.setAttribute('stroke', '#1e1e1e');
-  xArrow.setAttribute('stroke-width', '1.5');
-  svg.appendChild(xArrow);
-
-  for (let p = 0; p <= 100; p += 10) {
-    const y = 290 - (p * 2.1);
-    const label = document.createElementNS(ns, 'text');
-    label.setAttribute('x', '45');
-    label.setAttribute('y', y + 3);
-    label.setAttribute('text-anchor', 'end');
-    label.setAttribute('font-family', 'Poppins, sans-serif');
-    label.setAttribute('font-size', '8');
-    label.setAttribute('fill', '#4b5563');
+  for (let p = 10; p <= 100; p += 10) {
+    const y = baseY - p * unit;
+    const label = svgEl('text', {
+      x: axisX - 14, y: y + 4,
+      'text-anchor': 'end',
+      'font-family': 'Poppins, sans-serif',
+      'font-weight': '500',
+      'font-size': 11,
+      fill: COLOR_DARK
+    }, svg);
     label.textContent = `${p}%`;
-    svg.appendChild(label);
-
-    const tick = document.createElementNS(ns, 'line');
-    tick.setAttribute('x1', '51');
-    tick.setAttribute('y1', y);
-    tick.setAttribute('x2', '57');
-    tick.setAttribute('y2', y);
-    tick.setAttribute('stroke', '#1e1e1e');
-    svg.appendChild(tick);
+    svgEl('line', { x1: axisX - 8, y1: y, x2: axisX + 8, y2: y, stroke: COLOR_DARK, 'stroke-width': 3 }, svg);
   }
+
+  const zero = svgEl('text', {
+    x: axisX - 14, y: baseY + 20,
+    'text-anchor': 'end',
+    'font-family': 'Poppins, sans-serif',
+    'font-size': 12,
+    fill: COLOR_DARK
+  }, svg);
+  zero.textContent = '0';
 
   const stacks = [
     {
-      id: 'non-joueurs',
       label: ['Non - joueurs'],
       fullTitle: 'Non - joueurs',
-      pct: 48.4,
       display: '48,4 %',
-      x: 118,
-      chips: 15,
-      accent: '#d93829',
+      x: 165,
+      chips: 11,
+      accent: COLOR_RED,
       desc: "La part des 18-75 ans qui n'ont pratiqué aucun jeu d'argent au cours des douze derniers mois. Près d'un adulte sur deux reste donc à l'écart."
     },
     {
-      id: 'occasionnels',
       label: ['Joueurs', 'occasionnels'],
       fullTitle: 'Joueurs occasionnels',
-      pct: 46.7,
       display: '46,7 %',
-      x: 245,
-      chips: 14,
-      accent: '#f7c325',
+      x: 300,
+      chips: 10,
+      accent: COLOR_YELLOW,
       desc: "Ceux qui ont joué au moins une fois dans l'année, sans régularité particulière. C'est de loin le profil le plus répandu parmi les joueurs."
     },
     {
-      id: 'reguliers',
       label: ['Joueurs', 'réguliers'],
       fullTitle: 'Joueurs réguliers',
-      pct: 4.9,
       display: '4,9 %',
-      x: 372,
-      chips: 2,
-      accent: '#439666',
+      x: 430,
+      chips: 1,
+      accent: COLOR_GREEN,
       desc: "Ceux qui jouent au moins une fois par semaine. Minoritaires, ils concentrent pourtant une grande partie des mises et sont la cible principale des politiques de prévention."
     }
   ];
 
+  const offsets = [-8, 5, -3, 9, -10, 2, 7, -5, 4, -9, 6];
+  const accentIdx = [0, 2, 5, 7, 9];
+  const chipHeight = 14;
+  const chipPitch = 15.2;
   const allGroups = [];
 
   stacks.forEach((st, idx) => {
-    const g = document.createElementNS(ns, 'g');
-    g.setAttribute('class', idx === 0 ? 'chip-stack-group active' : 'chip-stack-group');
-    g.setAttribute('tabindex', '0');
-    g.setAttribute('role', 'button');
-    g.setAttribute('aria-label', `${st.fullTitle} : ${st.display}`);
+    const g = svgEl('g', {
+      class: idx === 0 ? 'chip-stack-group active' : 'chip-stack-group',
+      tabindex: '0',
+      role: 'button',
+      'aria-label': `${st.fullTitle} : ${st.display}`
+    }, svg);
 
-    const hitArea = document.createElementNS(ns, 'rect');
-    hitArea.setAttribute('x', st.x - 42);
-    hitArea.setAttribute('y', 290 - st.chips * 7 - 26);
-    hitArea.setAttribute('width', '84');
-    hitArea.setAttribute('height', st.chips * 7 + 26);
-    hitArea.setAttribute('fill', 'transparent');
-    g.appendChild(hitArea);
+    const stackH = st.chips * chipPitch;
+    svgEl('rect', {
+      x: st.x - 55, y: baseY - stackH - 34,
+      width: 110, height: stackH + 34,
+      fill: 'transparent'
+    }, g);
 
-    const chipHeight = 7;
     for (let i = 0; i < st.chips; i++) {
-      const offsetX = (i % 3 === 0 ? -2 : i % 2 === 0 ? 2 : 0);
-      const yPos = 290 - (i + 1) * chipHeight;
-      const isAccent = (i % 3 === 0) || st.chips <= 2;
-
-      const chip = document.createElementNS(ns, 'rect');
-      chip.setAttribute('x', st.x - 32 + offsetX);
-      chip.setAttribute('y', yPos);
-      chip.setAttribute('width', '64');
-      chip.setAttribute('height', chipHeight - 1);
-      chip.setAttribute('rx', '3');
-      chip.setAttribute('fill', isAccent ? st.accent : '#333333');
-      g.appendChild(chip);
+      const isAccent = st.chips === 1 || accentIdx.indexOf(i) !== -1;
+      svgEl('rect', {
+        x: st.x - 41 + offsets[i % offsets.length],
+        y: baseY - (i + 1) * chipPitch + 1,
+        width: 82, height: chipHeight, rx: 5,
+        fill: isAccent ? st.accent : '#3d3d3d',
+        stroke: COLOR_DARK, 'stroke-width': 1.4
+      }, g);
     }
 
-    const topY = 290 - st.chips * chipHeight - 8;
-    const valText = document.createElementNS(ns, 'text');
-    valText.setAttribute('x', st.x);
-    valText.setAttribute('y', topY);
-    valText.setAttribute('text-anchor', 'middle');
-    valText.setAttribute('font-family', 'Poppins, sans-serif');
-    valText.setAttribute('font-weight', '800');
-    valText.setAttribute('font-size', '11');
-    valText.setAttribute('fill', st.accent === '#f7c325' ? '#d49b00' : st.accent);
+    const valText = svgEl('text', {
+      x: st.x, y: baseY - stackH - 12,
+      'text-anchor': 'middle',
+      'font-family': 'Poppins, sans-serif',
+      'font-weight': '700',
+      'font-size': 17,
+      fill: st.accent === COLOR_YELLOW ? '#e0a800' : st.accent
+    }, g);
     valText.textContent = st.display;
-    g.appendChild(valText);
 
     st.label.forEach((line, lIdx) => {
-      const lbl = document.createElementNS(ns, 'text');
-      lbl.setAttribute('x', st.x);
-      lbl.setAttribute('y', 308 + lIdx * 12);
-      lbl.setAttribute('text-anchor', 'middle');
-      lbl.setAttribute('font-family', 'Poppins, sans-serif');
-      lbl.setAttribute('font-weight', '600');
-      lbl.setAttribute('font-size', '9.5');
-      lbl.setAttribute('fill', '#1e1e1e');
+      const lbl = svgEl('text', {
+        x: st.x, y: baseY + 27 + lIdx * 17,
+        'text-anchor': 'middle',
+        'font-family': 'Poppins, sans-serif',
+        'font-weight': '500',
+        'font-size': 14,
+        fill: COLOR_DARK
+      }, g);
       lbl.textContent = line;
-      g.appendChild(lbl);
     });
 
     const activateStack = () => {
       allGroups.forEach((item) => {
         item.classList.remove('active');
-        item.style.opacity = '0.65';
+        item.style.opacity = '0.6';
       });
       g.classList.add('active');
       g.style.opacity = '1';
 
       if (badgeEl && titleEl && descEl && detailBox) {
-        const badgeColor = st.accent === '#f7c325' ? '#eab308' : st.accent;
+        const badgeColor = st.accent === COLOR_YELLOW ? '#e0a800' : st.accent;
         badgeEl.textContent = st.display;
         badgeEl.style.backgroundColor = badgeColor;
-        badgeEl.style.color = st.accent === '#f7c325' ? '#1e1e1e' : '#ffffff';
+        badgeEl.style.color = st.accent === COLOR_YELLOW ? COLOR_DARK : '#ffffff';
         titleEl.textContent = st.fullTitle;
         descEl.textContent = st.desc;
         detailBox.style.borderColor = badgeColor;
@@ -427,6 +374,7 @@ function renderChipsChart() {
 
     g.addEventListener('mouseenter', activateStack);
     g.addEventListener('click', activateStack);
+    g.addEventListener('focus', activateStack);
     g.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -441,7 +389,6 @@ function renderChipsChart() {
     });
 
     allGroups.push(g);
-    svg.appendChild(g);
   });
 }
 
@@ -459,7 +406,6 @@ function initScratchTickets() {
 
     const cardNum = zone.dataset.card;
     const value = zone.dataset.value || '';
-    const label = zone.dataset.label || '';
 
     let w = canvas.width;
     let h = canvas.height;
@@ -476,11 +422,12 @@ function initScratchTickets() {
       ctx.globalCompositeOperation = 'source-over';
       ctx.clearRect(0, 0, w, h);
 
-      ctx.fillStyle = '#f7c325';
+      // fond jaune + rayures orange en diagonale (comme la maquette)
+      ctx.fillStyle = COLOR_YELLOW;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.fillStyle = '#e0a800';
-      const stripeW = 12;
+      ctx.fillStyle = '#f5a515';
+      const stripeW = 11;
       for (let x = -h; x < w + h; x += stripeW * 2) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
@@ -491,22 +438,28 @@ function initScratchTickets() {
         ctx.fill();
       }
 
-      const fontSize = Math.max(13, Math.min(16, Math.round(h * 0.14)));
-      ctx.font = `800 ${fontSize}px Poppins, sans-serif`;
+      const fontSize = Math.max(20, Math.min(34, Math.round(w * 0.11)));
+      ctx.font = `400 ${fontSize}px Righteous, Poppins, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = '#b38200';
-      ctx.strokeText('GRATTEZ ICI', w / 2, h / 2);
+      ctx.fillStyle = '#c4301a';
+      ctx.fillText('GRATTEZ ICI', w / 2 + 2, h / 2 + 3);
       ctx.fillStyle = '#ffffff';
       ctx.fillText('GRATTEZ ICI', w / 2, h / 2);
     }
 
     drawCover();
 
+    // Redessine la couverture quand les polices sont chargées
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (!isFinished && !hasScratched) drawCover();
+      });
+    }
+
     function updateCardState() {
       if (cardNum === '1' && blankEl) {
-        blankEl.textContent = `${value} (${label})`;
+        blankEl.textContent = `${value}`;
         blankEl.classList.add('filled');
       }
     }
@@ -541,7 +494,7 @@ function initScratchTickets() {
 
       ctx.globalCompositeOperation = 'destination-out';
       ctx.beginPath();
-      ctx.arc(x, y, 13, 0, Math.PI * 2);
+      ctx.arc(x, y, 14, 0, Math.PI * 2);
       ctx.fill();
 
       checkScratchedPercent();
@@ -583,35 +536,35 @@ function initCoinsTicket() {
   const coinsData = [
     {
       icon: '♥',
-      color: '#d93829',
+      color: COLOR_SUIT_RED,
       value: '6 M+',
       title: 'Le grattage passe en ligne.',
       desc: "Plus de 6 millions de joueurs jouent à la loterie en ligne fin 2025. Son chiffre d'affaires a progressé de 8,1 % en un an."
     },
     {
       icon: '♠',
-      color: '#1e1e1e',
+      color: COLOR_DARK,
       value: '+3,4%',
       title: 'Un marché qui grossit',
       desc: "En 2025, le produit brut des jeux (PBJ) des tickets à gratter a augmenté de 3,4 %, comme celui des jeux de tirage. Le PBJ, c'est l'argent misé moins les gains versés aux joueurs."
     },
     {
-      icon: '♠',
-      color: '#1e1e1e',
+      icon: '♣',
+      color: COLOR_DARK,
       value: '1 Md€',
       title: 'Les buralistes',
       desc: "FDJ United a versé plus d'un milliard d'euros à ses quelque 29 000 détaillants en France en 2025. Les tickets se vendent surtout chez eux."
     },
     {
       icon: '♦',
-      color: '#d93829',
+      color: COLOR_SUIT_RED,
       value: '29 000',
       title: 'Réseau de détaillants',
       desc: "Environ 29 000 détaillants (notamment les buralistes) distribuent les tickets à gratter sur le territoire en France."
     },
     {
-      icon: '♣',
-      color: '#1e1e1e',
+      icon: '♥',
+      color: COLOR_SUIT_RED,
       value: '+8,1%',
       title: 'Loterie en ligne',
       desc: "Le chiffre d'affaires de la loterie en ligne a progressé de 8,1 % en un an fin 2025, porté par plus de 6 millions de joueurs."
@@ -625,10 +578,9 @@ function initCoinsTicket() {
     btn.setAttribute('aria-label', `Gratter le jeton ${item.value}`);
 
     btn.innerHTML = `
-      <svg viewBox="0 0 46 46" width="46" height="46">
-        <circle cx="23" cy="23" r="21" fill="#f7c325" stroke="#d99b00" stroke-width="2"/>
-        <circle cx="23" cy="23" r="16" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 2"/>
-        <text x="23" y="29" text-anchor="middle" font-size="18" font-weight="800" fill="${item.color}">${item.icon}</text>
+      <svg viewBox="0 0 46 46" width="58" height="58">
+        <circle cx="23" cy="23" r="21.5" fill="url(#coin-stripes)" stroke="#e8a000" stroke-width="1.2"/>
+        <text x="23" y="30" text-anchor="middle" font-family="Poppins, sans-serif" font-size="22" font-weight="700" fill="${item.color}">${item.icon}</text>
       </svg>
     `;
 
@@ -636,9 +588,9 @@ function initCoinsTicket() {
       if (!btn.classList.contains('scratched')) {
         btn.classList.add('scratched');
         btn.innerHTML = `
-          <svg viewBox="0 0 46 46" width="46" height="46">
-            <circle cx="23" cy="23" r="21" fill="#ffffff" stroke="#d93829" stroke-width="2"/>
-            <text x="23" y="26" text-anchor="middle" font-family="Righteous, sans-serif" font-size="9.5" fill="${item.color}">${item.value}</text>
+          <svg viewBox="0 0 46 46" width="58" height="58">
+            <circle cx="23" cy="23" r="21.5" fill="#ffffff" stroke="${COLOR_RED}" stroke-width="2"/>
+            <text x="23" y="27" text-anchor="middle" font-family="Righteous, sans-serif" font-size="10.5" fill="${item.color}">${item.value}</text>
           </svg>
         `;
       }
@@ -671,11 +623,10 @@ function renderRouletteChart() {
   if (!svg) return;
   svg.innerHTML = '';
 
-  const ns = 'http://www.w3.org/2000/svg';
   const cx = 180;
   const cy = 180;
-  const outerR = 166;
-  const innerRimR = 132;
+  const outerR = 172;
+  const innerRimR = 134;
   const pieR = 128;
 
   const sideItems = document.querySelectorAll('.saviez-item');
@@ -698,7 +649,6 @@ function renderRouletteChart() {
     });
   }
 
-  const rimGroup = document.createElementNS(ns, 'g');
   const pockets = 36;
   const stepDeg = 360 / pockets;
 
@@ -735,45 +685,31 @@ function renderRouletteChart() {
     ].join(' ');
   }
 
+  // Couronne : alvéoles noires et crème
+  const rimGroup = svgEl('g', {}, svg);
+  svgEl('circle', { cx, cy, r: outerR, fill: COLOR_DARK }, rimGroup);
+
   for (let i = 0; i < pockets; i++) {
-    const a0 = i * stepDeg;
-    const a1 = (i + 1) * stepDeg;
-    const pocketPath = document.createElementNS(ns, 'path');
-    pocketPath.setAttribute('d', createSectorPath(innerRimR, outerR, a0, a1));
-    pocketPath.setAttribute('fill', i % 2 === 0 ? '#1e1e1e' : '#f4f1e6');
-    pocketPath.setAttribute('stroke', '#1e1e1e');
-    pocketPath.setAttribute('stroke-width', '1');
-    rimGroup.appendChild(pocketPath);
+    if (i % 2 !== 0) continue;
+    const a0 = i * stepDeg + 1.2;
+    const a1 = (i + 1) * stepDeg - 1.2;
+    svgEl('path', {
+      d: createSectorPath(innerRimR + 3, outerR - 3, a0, a1),
+      fill: COLOR_CREAM
+    }, rimGroup);
   }
 
-  const outerCircle = document.createElementNS(ns, 'circle');
-  outerCircle.setAttribute('cx', cx);
-  outerCircle.setAttribute('cy', cy);
-  outerCircle.setAttribute('r', outerR);
-  outerCircle.setAttribute('fill', 'none');
-  outerCircle.setAttribute('stroke', '#1e1e1e');
-  outerCircle.setAttribute('stroke-width', '3');
-  rimGroup.appendChild(outerCircle);
+  svgEl('circle', { cx, cy, r: innerRimR, fill: 'none', stroke: COLOR_RED, 'stroke-width': 3 }, rimGroup);
 
-  const innerCircle = document.createElementNS(ns, 'circle');
-  innerCircle.setAttribute('cx', cx);
-  innerCircle.setAttribute('cy', cy);
-  innerCircle.setAttribute('r', innerRimR);
-  innerCircle.setAttribute('fill', 'none');
-  innerCircle.setAttribute('stroke', '#1e1e1e');
-  innerCircle.setAttribute('stroke-width', '2.5');
-  rimGroup.appendChild(innerCircle);
-
-  svg.appendChild(rimGroup);
-
+  // Parts : 8 % en haut à droite, puis 6 %, 1 %, et les 85 % restants
   const slices = [
-    { id: 'gains', label: '85 %', pct: 85, color: '#3f8f63', textColor: '#ffffff' },
-    { id: 'taxes', label: '8 %', pct: 8, color: '#e85b4c', textColor: '#ffffff' },
-    { id: 'marge', label: '6 %', pct: 6, color: '#95d152', textColor: '#ffffff' },
-    { id: 'marketing', label: '1 %', pct: 1, color: '#f5b800', textColor: '#ffffff' }
+    { id: 'taxes', label: '8 %', pct: 8, color: '#4aa755', textColor: '#ffffff' },
+    { id: 'marge', label: '6 %', pct: 6, color: '#86d143', textColor: '#ffffff' },
+    { id: 'marketing', label: '1 %', pct: 1, color: '#f5b800', textColor: '#ffffff' },
+    { id: 'gains', label: '85 %', pct: 85, color: COLOR_GREEN, textColor: '#ffffff' }
   ];
 
-  let currentAngle = 24;
+  let currentAngle = 0;
 
   slices.forEach((sl) => {
     const angleSpan = (sl.pct / 100) * 360;
@@ -781,39 +717,41 @@ function renderRouletteChart() {
     const endA = currentAngle + angleSpan;
     const midA = startA + angleSpan / 2;
 
-    const gSlice = document.createElementNS(ns, 'g');
-    gSlice.setAttribute('class', 'roulette-slice');
-    gSlice.setAttribute('tabindex', '0');
-    gSlice.setAttribute('role', 'button');
-    gSlice.setAttribute('aria-label', `Part ${sl.label}`);
+    const gSlice = svgEl('g', {
+      class: 'roulette-slice',
+      tabindex: '0',
+      role: 'button',
+      'aria-label': `Part ${sl.label}`
+    }, svg);
 
-    const pathEl = document.createElementNS(ns, 'path');
-    pathEl.setAttribute('d', createSectorPath(0, pieR, startA, endA));
-    pathEl.setAttribute('fill', sl.color);
-    pathEl.setAttribute('stroke', '#f4f1e6');
-    pathEl.setAttribute('stroke-width', '1.4');
-    gSlice.appendChild(pathEl);
+    svgEl('path', {
+      d: createSectorPath(0, pieR, startA, endA),
+      fill: sl.color,
+      stroke: COLOR_CREAM,
+      'stroke-width': 1.6,
+      'stroke-linejoin': 'round'
+    }, gSlice);
 
     if (sl.id !== 'marketing') {
-      const labelRadius = sl.pct >= 50 ? pieR * 0.50 : pieR * 0.68;
-      const pos = polarToCartesian(labelRadius, midA);
+      const labelRadius = sl.pct >= 50 ? pieR * 0.5 : pieR * 0.7;
+      const pos = polarToCartesian(labelRadius, sl.pct >= 50 ? 205 : midA);
 
-      const textEl = document.createElementNS(ns, 'text');
-      textEl.setAttribute('x', pos.x.toFixed(1));
-      textEl.setAttribute('y', pos.y.toFixed(1));
-      textEl.setAttribute('text-anchor', 'middle');
-      textEl.setAttribute('dominant-baseline', 'middle');
-      textEl.setAttribute('font-family', 'Poppins, sans-serif');
-      textEl.setAttribute('font-weight', '800');
-      textEl.setAttribute('font-size', '13');
-      textEl.setAttribute('fill', sl.textColor);
+      const textEl = svgEl('text', {
+        x: pos.x.toFixed(1), y: pos.y.toFixed(1),
+        'text-anchor': 'middle',
+        'dominant-baseline': 'middle',
+        'font-family': 'Poppins, sans-serif',
+        'font-weight': '700',
+        'font-size': 14,
+        fill: sl.textColor
+      }, gSlice);
       textEl.textContent = sl.label;
-      gSlice.appendChild(textEl);
     }
 
     const focusSlice = () => highlightSideText(sl.id);
     gSlice.addEventListener('mouseenter', focusSlice);
     gSlice.addEventListener('click', focusSlice);
+    gSlice.addEventListener('focus', focusSlice);
     gSlice.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -821,7 +759,6 @@ function renderRouletteChart() {
       }
     });
 
-    svg.appendChild(gSlice);
     currentAngle = endA;
   });
 
@@ -836,69 +773,69 @@ function renderSlotMachine() {
   if (!svg) return;
   svg.innerHTML = '';
 
-  const ns = 'http://www.w3.org/2000/svg';
   const counterEl = document.getElementById('slot-counter');
+  const FONT = 'Righteous, Poppins, sans-serif';
 
   const phrases = [
     {
       reel1: ['~3000', 'av. J.-C.,'],
       reel2: ['premiers jeux', 'de hasard en', 'Mésopotamie'],
       reel3: ['avec', 'des dés.'],
-      yearColor: '#439666'
+      yearColor: COLOR_GREEN
     },
     {
       reel1: ['XIe', 'siècle,'],
       reel2: ['les cartes', 'à jouer', 'arrivent'],
       reel3: ['en Europe', 'et en', 'Égypte.'],
-      yearColor: '#439666'
+      yearColor: COLOR_GREEN
     },
     {
       reel1: ['1461,'],
       reel2: ['jeux de cartes', 'et de dés', 'interdits'],
       reel3: ['en Angleterre,', 'sauf 12 jours', 'à Noël.'],
-      yearColor: '#d93829'
+      yearColor: COLOR_RED
     },
     {
       reel1: ['1765,'],
       reel2: ['le premier', 'casino ouvre', 'ses portes'],
       reel3: ['à Spa,', 'en', 'Belgique.'],
-      yearColor: '#439666'
+      yearColor: COLOR_GREEN
     },
     {
       reel1: ['1834,'],
       reel2: ['première', 'référence', 'connue'],
       reel3: ['au jeu', 'de cartes', '« poker ».'],
-      yearColor: '#439666'
+      yearColor: COLOR_GREEN
     },
     {
       reel1: ['1965,'],
       reel2: ['le premier', 'site de poker', 'en ligne'],
       reel3: ['ouvre', 'ses', 'portes.'],
-      yearColor: '#439666'
+      yearColor: COLOR_GREEN
     },
     {
       reel1: ['Avant', '1987,'],
       reel2: ['il fallait', '21 ans pour', 'jouer.'],
       reel3: ['Désormais,', '18 ans.'],
-      yearColor: '#d93829'
+      yearColor: COLOR_RED
     },
     {
       reel1: ['1988,'],
       reel2: ['les machines', 'à sous'],
       reel3: ['sont de', 'retour en', 'France.'],
-      yearColor: '#439666'
+      yearColor: COLOR_GREEN
     },
     {
       reel1: ['2010,'],
       reel2: ['le jeu en', 'ligne', "s'ouvre"],
       reel3: ['et le', 'marché', 'explose.'],
-      yearColor: '#439666'
+      yearColor: COLOR_GREEN
     },
     {
       reel1: ['Depuis', '2020,'],
       reel2: ['un gendarme', 'des jeux', 'veille :'],
       reel3: ["l'ANJ protège", 'les', 'joueurs.'],
-      yearColor: '#d93829'
+      yearColor: COLOR_RED
     }
   ];
 
@@ -906,164 +843,108 @@ function renderSlotMachine() {
   let isSpinning = false;
   const centerX = 365;
 
-  const leftBumper = document.createElementNS(ns, 'rect');
-  leftBumper.setAttribute('x', '117');
-  leftBumper.setAttribute('y', '172');
-  leftBumper.setAttribute('width', '48');
-  leftBumper.setAttribute('height', '72');
-  leftBumper.setAttribute('rx', '8');
-  leftBumper.setAttribute('fill', '#d93829');
-  svg.appendChild(leftBumper);
+  // Embouts rouges sur les côtés
+  svgEl('rect', { x: 117, y: 168, width: 52, height: 80, rx: 10, fill: COLOR_RED }, svg);
+  svgEl('rect', { x: 561, y: 168, width: 52, height: 80, rx: 10, fill: COLOR_RED }, svg);
 
-  const rightBumper = document.createElementNS(ns, 'rect');
-  rightBumper.setAttribute('x', '565');
-  rightBumper.setAttribute('y', '172');
-  rightBumper.setAttribute('width', '48');
-  rightBumper.setAttribute('height', '72');
-  rightBumper.setAttribute('rx', '8');
-  rightBumper.setAttribute('fill', '#d93829');
-  svg.appendChild(rightBumper);
+  // Corps jaune de la machine
+  svgEl('rect', { x: 151, y: 14, width: 428, height: 292, rx: 44, fill: COLOR_YELLOW }, svg);
 
-  const bodyRect = document.createElementNS(ns, 'rect');
-  bodyRect.setAttribute('x', '151');
-  bodyRect.setAttribute('y', '24');
-  bodyRect.setAttribute('width', '428');
-  bodyRect.setAttribute('height', '272');
-  bodyRect.setAttribute('rx', '28');
-  bodyRect.setAttribute('fill', '#f7c325');
-  svg.appendChild(bodyRect);
-
-  const machineTitle = document.createElementNS(ns, 'text');
-  machineTitle.setAttribute('x', centerX);
-  machineTitle.setAttribute('y', '54');
-  machineTitle.setAttribute('text-anchor', 'middle');
-  machineTitle.setAttribute('font-family', 'Poppins, sans-serif');
-  machineTitle.setAttribute('font-weight', '800');
-  machineTitle.setAttribute('font-size', '12.5');
-  machineTitle.setAttribute('letter-spacing', '0.06em');
-  machineTitle.setAttribute('fill', '#1e1e1e');
+  const machineTitle = svgEl('text', {
+    x: centerX, y: 46,
+    'text-anchor': 'middle',
+    'font-family': 'Poppins, sans-serif',
+    'font-weight': '700',
+    'font-size': 11.5,
+    'letter-spacing': '0.04em',
+    fill: COLOR_DARK
+  }, svg);
   machineTitle.textContent = 'LA CHRONOLOGIE DU JEU';
-  svg.appendChild(machineTitle);
 
-  const screenRect = document.createElementNS(ns, 'rect');
-  screenRect.setAttribute('x', '171');
-  screenRect.setAttribute('y', '68');
-  screenRect.setAttribute('width', '388');
-  screenRect.setAttribute('height', '198');
-  screenRect.setAttribute('rx', '16');
-  screenRect.setAttribute('fill', '#f4f1e6');
-  screenRect.setAttribute('stroke', '#d93829');
-  screenRect.setAttribute('stroke-width', '3.5');
-  svg.appendChild(screenRect);
+  // Écran crème + bordure rouge épaisse
+  svgEl('rect', { x: 169, y: 60, width: 392, height: 216, rx: 30, fill: COLOR_CREAM, stroke: COLOR_RED, 'stroke-width': 5 }, svg);
+  svgEl('line', { x1: 300, y1: 62, x2: 300, y2: 274, stroke: COLOR_RED, 'stroke-width': 4 }, svg);
+  svgEl('line', { x1: 430, y1: 62, x2: 430, y2: 274, stroke: COLOR_RED, 'stroke-width': 4 }, svg);
 
-  const div1 = document.createElementNS(ns, 'line');
-  div1.setAttribute('x1', '300');
-  div1.setAttribute('y1', '70');
-  div1.setAttribute('x2', '300');
-  div1.setAttribute('y2', '264');
-  div1.setAttribute('stroke', '#d93829');
-  div1.setAttribute('stroke-width', '2.5');
-  svg.appendChild(div1);
+  // Pastille compteur
+  const badgeBg = svgEl('rect', {
+    x: centerX - 24, y: 285, width: 48, height: 18, rx: 9,
+    fill: '#ffffff', stroke: COLOR_GREEN, 'stroke-width': 1.5
+  }, svg);
+  badgeBg.style.cursor = 'pointer';
 
-  const div2 = document.createElementNS(ns, 'line');
-  div2.setAttribute('x1', '430');
-  div2.setAttribute('y1', '70');
-  div2.setAttribute('x2', '430');
-  div2.setAttribute('y2', '264');
-  div2.setAttribute('stroke', '#d93829');
-  div2.setAttribute('stroke-width', '2.5');
-  svg.appendChild(div2);
-
-  const badgeBg = document.createElementNS(ns, 'rect');
-  badgeBg.setAttribute('x', String(centerX - 34));
-  badgeBg.setAttribute('y', '280');
-  badgeBg.setAttribute('width', '68');
-  badgeBg.setAttribute('height', '22');
-  badgeBg.setAttribute('rx', '11');
-  badgeBg.setAttribute('fill', '#ffffff');
-  svg.appendChild(badgeBg);
-
-  const badgeText = document.createElementNS(ns, 'text');
-  badgeText.setAttribute('x', centerX);
-  badgeText.setAttribute('y', '295');
-  badgeText.setAttribute('text-anchor', 'middle');
-  badgeText.setAttribute('font-family', 'Poppins, sans-serif');
-  badgeText.setAttribute('font-weight', '700');
-  badgeText.setAttribute('font-size', '10.5');
-  badgeText.setAttribute('fill', '#1e1e1e');
+  const badgeText = svgEl('text', {
+    x: centerX, y: 298,
+    'text-anchor': 'middle',
+    'font-family': 'Poppins, sans-serif',
+    'font-weight': '700',
+    'font-size': 8.5,
+    fill: COLOR_GREEN
+  }, svg);
   badgeText.textContent = '01/10';
-  svg.appendChild(badgeText);
+  badgeText.style.cursor = 'pointer';
 
-  const reelGroups = [
-    document.createElementNS(ns, 'g'),
-    document.createElementNS(ns, 'g'),
-    document.createElementNS(ns, 'g')
-  ];
+  const reelGroups = [svgEl('g', {}, svg), svgEl('g', {}, svg), svgEl('g', {}, svg)];
   const reelCentersX = [235.5, 365, 494.5];
-  reelGroups.forEach((rg) => svg.appendChild(rg));
+  const reelMaxWidth = 116;
+  const centerY = 168;
 
-  function renderLines(group, lines, cxPos, fontSize, fontWeight, fill) {
+  // Ajuste la taille de la police pour que le texte tienne dans le rouleau
+  function renderLines(group, lines, cxPos, baseSize, fill) {
     group.innerHTML = '';
-    const lineHeight = fontSize * 1.25;
+    const longest = lines.reduce((max, l) => Math.max(max, l.length), 1);
+    const fontSize = Math.min(baseSize, reelMaxWidth / (longest * 0.56));
+    const lineHeight = fontSize * 1.22;
     const totalH = lines.length * lineHeight;
-    const startY = 167 - totalH / 2 + fontSize * 0.35;
+    const startY = centerY - totalH / 2 + fontSize * 0.86;
 
     lines.forEach((line, idx) => {
-      const t = document.createElementNS(ns, 'text');
-      t.setAttribute('x', cxPos);
-      t.setAttribute('y', (startY + idx * lineHeight).toFixed(1));
-      t.setAttribute('text-anchor', 'middle');
-      t.setAttribute('font-family', 'Poppins, sans-serif');
-      t.setAttribute('font-weight', fontWeight);
-      t.setAttribute('font-size', fontSize);
-      t.setAttribute('fill', fill);
+      const t = svgEl('text', {
+        x: cxPos,
+        y: (startY + idx * lineHeight).toFixed(1),
+        'text-anchor': 'middle',
+        'font-family': FONT,
+        'font-size': fontSize.toFixed(1),
+        fill
+      }, group);
       t.textContent = line;
-      group.appendChild(t);
     });
+  }
+
+  function drawReels(item, color) {
+    renderLines(reelGroups[0], item.reel1, reelCentersX[0], 38, color);
+    renderLines(reelGroups[1], item.reel2, reelCentersX[1], 21, COLOR_DARK);
+    renderLines(reelGroups[2], item.reel3, reelCentersX[2], 21, COLOR_DARK);
   }
 
   function displayPhrase(index) {
     const item = phrases[index];
-    renderLines(reelGroups[0], item.reel1, reelCentersX[0], 22, '800', item.yearColor || '#439666');
-    renderLines(reelGroups[1], item.reel2, reelCentersX[1], 14, '700', '#1e1e1e');
-    renderLines(reelGroups[2], item.reel3, reelCentersX[2], 14, '700', '#1e1e1e');
+    drawReels(item, item.yearColor || COLOR_GREEN);
 
     const formatted = `${String(index + 1).padStart(2, '0')}/${String(phrases.length).padStart(2, '0')}`;
     badgeText.textContent = formatted;
     if (counterEl) counterEl.textContent = formatted;
   }
 
-  const leverGroup = document.createElementNS(ns, 'g');
-  leverGroup.setAttribute('class', 'slot-lever-group');
-  leverGroup.setAttribute('tabindex', '0');
-  leverGroup.setAttribute('role', 'button');
-  leverGroup.setAttribute('aria-label', 'Lancer un tirage de la chronologie');
+  // Levier : tige blanche + boule verte
+  const leverGroup = svgEl('g', {
+    class: 'slot-lever-group',
+    tabindex: '0',
+    role: 'button',
+    'aria-label': 'Lancer un tirage de la chronologie'
+  }, svg);
 
-  const leverArm = document.createElementNS(ns, 'path');
-  leverArm.setAttribute('d', 'M 611 202 L 649 202 L 649 112');
-  leverArm.setAttribute('fill', 'none');
-  leverArm.setAttribute('stroke', '#ffffff');
-  leverArm.setAttribute('stroke-width', '7');
-  leverArm.setAttribute('stroke-linecap', 'round');
-  leverArm.setAttribute('stroke-linejoin', 'round');
-  leverGroup.appendChild(leverArm);
+  svgEl('path', {
+    d: 'M 603 212 L 645 212 L 645 112',
+    fill: 'none',
+    stroke: '#ffffff',
+    'stroke-width': 8,
+    'stroke-linecap': 'round',
+    'stroke-linejoin': 'round'
+  }, leverGroup);
 
-  const leverKnob = document.createElementNS(ns, 'circle');
-  leverKnob.setAttribute('cx', '649');
-  leverKnob.setAttribute('cy', '104');
-  leverKnob.setAttribute('r', '16');
-  leverKnob.setAttribute('fill', '#439666');
-  leverGroup.appendChild(leverKnob);
-
-  const leverHighlight = document.createElementNS(ns, 'circle');
-  leverHighlight.setAttribute('cx', '644');
-  leverHighlight.setAttribute('cy', '99');
-  leverHighlight.setAttribute('r', '5');
-  leverHighlight.setAttribute('fill', '#86efac');
-  leverHighlight.setAttribute('opacity', '0.7');
-  leverGroup.appendChild(leverHighlight);
-
-  svg.appendChild(leverGroup);
+  svgEl('circle', { cx: 645, cy: 98, r: 19, fill: COLOR_GREEN }, leverGroup);
+  svgEl('circle', { cx: 639, cy: 92, r: 6, fill: '#86efac', opacity: 0.7 }, leverGroup);
 
   function spinSlot() {
     if (isSpinning) return;
@@ -1077,11 +958,8 @@ function renderSlotMachine() {
     let ticks = 0;
     const maxTicks = 8;
     const interval = setInterval(() => {
-      const randIdx = Math.floor(Math.random() * phrases.length);
-      const sample = phrases[randIdx];
-      renderLines(reelGroups[0], sample.reel1, reelCentersX[0], 22, '800', '#439666');
-      renderLines(reelGroups[1], sample.reel2, reelCentersX[1], 14, '700', '#1e1e1e');
-      renderLines(reelGroups[2], sample.reel3, reelCentersX[2], 14, '700', '#1e1e1e');
+      const sample = phrases[Math.floor(Math.random() * phrases.length)];
+      drawReels(sample, COLOR_GREEN);
       ticks += 1;
 
       if (ticks >= maxTicks) {
@@ -1099,12 +977,49 @@ function renderSlotMachine() {
       e.preventDefault();
       spinSlot();
     }
-    
   });
   badgeBg.addEventListener('click', spinSlot);
   badgeText.addEventListener('click', spinSlot);
 
   displayPhrase(currentIndex);
+
+  // Les polices web arrivent parfois après le premier dessin : on redessine
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      if (!isSpinning) displayPhrase(currentIndex);
+    });
+  }
 }
 
+/* ==========================================================================
+   0. MENU BURGER (format téléphone / tablette)
+   ========================================================================== */
+function initNavToggle() {
+  const toggle = document.getElementById('nav-toggle');
+  const nav = document.getElementById('nav-links');
+  if (!toggle || !nav) return;
 
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  }
+
+  toggle.addEventListener('click', () => {
+    setOpen(!nav.classList.contains('open'));
+  });
+
+  nav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+
+  // Si on repasse en grand écran, on referme le menu
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) setOpen(false);
+  });
+}
